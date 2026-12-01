@@ -7,3 +7,5 @@
 *.d
 .DS_Store
 compile_commands.json
+/third_party/
+/benchmarks/etl/out/

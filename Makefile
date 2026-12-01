@@ -49,7 +49,8 @@ CPPCHECK ?= cppcheck
 CPPCHECK_DIRS = src tests examples benchmarks
 
 .PHONY: all test_cpp test_c_api test_c_api_mpu test_c_api_extended test_cpp_mpu mcu mpu clean lib \
-	lib-mcu-c check-lib check-lib-mcu-c test-lib-mcu-c-link benchmark benchmark-size cppcheck
+	lib-mcu-c check-lib check-lib-mcu-c test-lib-mcu-c-link benchmark benchmark-size cppcheck \
+	benchmark-etl
 
 # Freestanding MCU C API archive (no libstdc++ at link time for C customers).
 MCU_C_CXXFLAGS = $(CXXFLAGS) -ffreestanding
@@ -249,3 +250,6 @@ cppcheck:
 
 clean:
 	rm -rf $(BUILD)
+
+benchmark-etl:
+	$(MAKE) -f benchmarks/etl/Makefile host

@@ -174,6 +174,8 @@ private:
             &HashMap::key_eq_trampoline,
             this,
         };
+        key_policy_.set_assign_fn(&HashMap::key_assign_trampoline);
+        value_policy_.set_assign_fn(&HashMap::value_assign_trampoline);
     }
 
     static status key_copy_trampoline(void* dst, const void* src, void* user)
@@ -188,6 +190,16 @@ private:
         auto* self = static_cast<HashMap*>(user);
         self->value_typed_.copy_construct(dst, src);
         return status::ok;
+    }
+
+    static void key_assign_trampoline(void* dst, const void* src, void* user)
+    {
+        static_cast<HashMap*>(user)->key_typed_.copy_assign(dst, src);
+    }
+
+    static void value_assign_trampoline(void* dst, const void* src, void* user)
+    {
+        static_cast<HashMap*>(user)->value_typed_.copy_assign(dst, src);
     }
 
     static void key_destroy_trampoline(void* elem, void* user)

@@ -425,11 +425,13 @@ public:
 
         *out_ptr = slot_at(head_);
 
-        if (head_ >= tail_) {
-            return capacity_ - count_;
+        // The writable window is the linear run that starts at head_.
+        // After the live range wraps, that run stops at tail_. Otherwise it
+        // stops at the end of storage; slots before tail_ are a second run.
+        if (head_ < tail_) {
+            return tail_ - head_;
         }
-
-        return head_ - tail_;
+        return capacity_ - head_;
     }
 
     void commit_read(std::size_t elem_count) noexcept

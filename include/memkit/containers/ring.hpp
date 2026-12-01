@@ -8,6 +8,7 @@
 
 #include <cstddef>
 #include <cstdlib>
+#include <new>
 #include <type_traits>
 #include <utility>
 
@@ -128,7 +129,10 @@ public:
 
     [[nodiscard]] status pop_front(T* out = nullptr)
     {
-        return core_.pop_front(out != nullptr ? static_cast<void*>(out) : nullptr);
+        return core_.pop_front(
+            out != nullptr ? static_cast<void*>(out) : nullptr,
+            true
+        );
     }
 
     [[nodiscard]] status peek_front(T& out) const
@@ -143,12 +147,17 @@ public:
 
     [[nodiscard]] stl::optional<T> try_pop_front()
     {
-        T value{};
-        const status st = pop_front(&value);
+        alignas(T) std::byte raw[sizeof(T)];
+        const status st = pop_front(reinterpret_cast<T*>(raw));
         if (!ok(st)) {
             return stl::nullopt;
         }
-        return value;
+        T* const obj = std::launder(reinterpret_cast<T*>(raw));
+        stl::optional<T> result(std::move(*obj));
+        if constexpr (!std::is_trivially_destructible_v<T>) {
+            obj->~T();
+        }
+        return result;
     }
 
     [[nodiscard]] stl::optional<T> try_peek_front() const

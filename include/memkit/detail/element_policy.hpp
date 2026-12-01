@@ -35,7 +35,17 @@ struct typed_element_policy {
         }
     }
 
-    void copy_assign(void* dst, const void* src) const { copy_construct(dst, src); }
+    void copy_assign(void* dst, const void* src) const
+    {
+        if constexpr (std::is_trivially_copyable_v<T>) {
+            std::memcpy(dst, src, sizeof(T));
+        } else if constexpr (std::is_copy_assignable_v<T>) {
+            *static_cast<T*>(dst) = *static_cast<const T*>(src);
+        } else if (dst != src) {
+            destroy(dst);
+            copy_construct(dst, src);
+        }
+    }
 
     void destroy(void* elem) const noexcept
     {
@@ -55,9 +65,11 @@ struct runtime_element_policy {
     std::size_t alignment_ = alignof(std::max_align_t);
 
     using copy_fn = status (*)(void* dst, const void* src, void* user);
+    using assign_fn = void (*)(void* dst, const void* src, void* user);
     using destroy_fn = void (*)(void* elem, void* user);
 
     copy_fn     copy_fn_     = nullptr;
+    assign_fn   assign_fn_   = nullptr;
     destroy_fn  destroy_fn_  = nullptr;
     void*       user_        = nullptr;
 
@@ -83,6 +95,8 @@ struct runtime_element_policy {
     [[nodiscard]] std::size_t elem_size() const noexcept { return elem_size_; }
     [[nodiscard]] std::size_t alignment() const noexcept { return alignment_; }
 
+    void set_assign_fn(assign_fn fn) noexcept { assign_fn_ = fn; }
+
     [[nodiscard]] status copy_construct(void* dst, const void* src) const
     {
         if (copy_fn_ != nullptr) {
@@ -94,6 +108,10 @@ struct runtime_element_policy {
 
     void copy_assign(void* dst, const void* src) const
     {
+        if (assign_fn_ != nullptr) {
+            assign_fn_(dst, src, user_);
+            return;
+        }
         if (copy_fn_ != nullptr) {
             (void)copy_fn_(dst, src, user_);
             return;

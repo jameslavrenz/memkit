@@ -709,8 +709,12 @@ private:
             const auto state = static_cast<hashmap_slot_state>(slot[0]);
 
             if (state == hashmap_slot_state::empty) {
-                out_index = (for_insert && first_deleted != SIZE_MAX) ? first_deleted : index;
-                return state;
+                if (for_insert && first_deleted != SIZE_MAX) {
+                    out_index = first_deleted;
+                    return hashmap_slot_state::deleted;
+                }
+                out_index = index;
+                return hashmap_slot_state::empty;
             }
 
             if (state == hashmap_slot_state::deleted) {
@@ -725,8 +729,17 @@ private:
             index = (index + 1u) % bucket_count_;
         }
 
-        out_index = (for_insert && first_deleted != SIZE_MAX) ? first_deleted : index;
-        return hashmap_slot_state::occupied;
+        // The key was never seen. Do not report a hit just because the table
+        // has no empty slot; reuse a tombstone when inserting.
+        if (for_insert && first_deleted != SIZE_MAX) {
+            out_index = first_deleted;
+            return hashmap_slot_state::deleted;
+        }
+        if (for_insert) {
+            out_index = index;
+            return hashmap_slot_state::occupied;
+        }
+        return hashmap_slot_state::empty;
     }
 
     [[nodiscard]] status open_put(const void* key, const void* value)
@@ -740,6 +753,10 @@ private:
                 value_policy_.copy_assign(slot + value_offset_, value);
                 return status::ok;
             }
+            return status::full;
+        }
+
+        if (static_cast<hashmap_slot_state>(slot[0]) == hashmap_slot_state::occupied) {
             return status::full;
         }
 
