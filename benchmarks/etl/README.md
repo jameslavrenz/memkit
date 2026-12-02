@@ -93,7 +93,7 @@ A row is `loop_limited` when the faster median is under three times the empty-pa
 
 Each configuration checks values, size, order, full and empty behavior, wrap order, and canaries against a freestanding model or against the other library where the operations are defined to match. Hash contents are compared with an order-independent mix because open addressing and chaining visit different slots. A failed check emits `correctness=fail`, skips the timed samples for that operation, and makes the process exit 1.
 
-The published `RESULTS.md` is the baseline from before the four correctness fixes below. A later quick smoke (uint32 and NonTrivial, capacities 16 and 31) exits 0 with no `correctness=fail` rows. Re-run `make -f benchmarks/etl/Makefile host` before treating any new number as comparable to that baseline.
+The published `RESULTS.md` is the Mac mini M4 baseline after the four correctness fixes below. The O2 run exits 0 and has no `correctness=fail` rows.
 
 Fixes now in the headers:
 

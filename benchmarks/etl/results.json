@@ -1,6 +1,6 @@
 {
   "environment_file": "/Users/jimlavrenz/workspace/memkit_bench/benchmarks/etl/out/environment.txt",
-  "environment_text": "date: 2026-12-01 17:05:12 CST\nsw_vers:\nProductName:\t\tmacOS\nProductVersion:\t\t27.2.1\nBuildVersion:\t\t26B131\nuname: Darwin macmini.local 27.2.0 Darwin Kernel Version 27.2.0: Wed Oct 14 23:47:07 PDT 2026; root:xnu-13432.41.4~25/RELEASE_ARM64_T8132 arm64\ncompiler:\nApple clang version 21.0.0 (clang-2100.4.1.1)\nTarget: arm64-apple-darwin27.2.0\nThread model: posix\nInstalledDir: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin\nsysctl:\nApple M4\n10\n17179869184\nMac16,10\n1\nhw.perflevel0.physicalcpu: 4\nhw.perflevel1.physicalcpu: 6\nmemkit: 9318690cb0639c6c6d8485984c08a807f05b8af6 branch bench/etl-comparison\netl-20.49.0: 7d604f2e4f7fa79ff49bf675c089656943f9171b\netl-master: 831a9a28699838cef7a5e262779dcfca4bee871c\nflags: -std=c++26 -O2/-O3/-Os [-flto] -fno-exceptions -fno-rtti -DMEMKIT_MCU=1\netl_profile: ETL_LOG_ERRORS ETL_CHECK_PUSH_POP ETL_CHECK_INDEX_OPERATOR\nO2 clock: clock pair median 0.0 ns; loop-subtracted mean 26 ns\nO3 clock: clock pair median 0.0 ns; loop-subtracted mean 33 ns\nOs clock: clock pair median 0.0 ns; loop-subtracted mean 29 ns\nO2-lto clock: clock pair median 0.0 ns; loop-subtracted mean 26 ns\n",
+  "environment_text": "date: 2026-12-01 18:12:26 \nsw_vers:\nProductName:\t\tmacOS\nProductVersion:\t\t27.2.1\nBuildVersion:\t\t26B131\nuname: Darwin macmini.local 27.2.0 Darwin Kernel Version 27.2.0: Wed Oct 14 23:47:07 PDT 2026; root:xnu-13432.41.4~25/RELEASE_ARM64_T8132 arm64\ncompiler:\nApple clang version 21.0.0 (clang-2100.4.1.1)\nTarget: arm64-apple-darwin27.2.0\nThread model: posix\nInstalledDir: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin\nsysctl:\nApple M4\n10\n17179869184\nMac16,10\n1\nhw.perflevel0.physicalcpu: 4\nhw.perflevel1.physicalcpu: 6\nmemkit: 65bc3b1a7d2fbd4a8d3b2babb513e489ccdcd549 branch bench/etl-comparison\netl-20.49.0: 7d604f2e4f7fa79ff49bf675c089656943f9171b\netl-master: 831a9a28699838cef7a5e262779dcfca4bee871c\nflags: -std=c++26 -O2/-O3/-Os [-flto] -fno-exceptions -fno-rtti -DMEMKIT_MCU=1\netl_profile: ETL_LOG_ERRORS ETL_CHECK_PUSH_POP ETL_CHECK_INDEX_OPERATOR\nO2 clock: clock pair median 41.0 ns; loop-subtracted mean 48 ns\nO3 clock: clock pair median 41.0 ns; loop-subtracted mean 49 ns\nOs clock: clock pair median 42.0 ns; loop-subtracted mean 68 ns\nO2-lto clock: clock pair median 0.0 ns; loop-subtracted mean 26 ns\nasan clock: clock pair median 0.0 ns; loop-subtracted mean 26 ns\n",
   "rules": {
     "speedup": "etl_median_ns / mk_median_ns",
     "headline": "scenario=primary, cap_mode=runtime, layout=embedded, correctness=pass, opt=O2, lto=0, loop_limited=0",
@@ -13,173 +13,173 @@
     "p99": "nearest-rank; with 30 samples p99 equals the max sample and is not a WCET bound"
   },
   "headline": {
-    "platform_speedup": 0.6814783837877518,
-    "platform_speedup_inclusive": 0.8296912635238752,
+    "platform_speedup": 0.6764467841079222,
+    "platform_speedup_inclusive": 0.7631380169711901,
     "containers": {
       "vector": {
-        "speedup": 0.9602053227018208,
+        "speedup": 0.9424738471847144,
         "operations": {
           "push_back": {
-            "speedup": 0.878333829446403,
+            "speedup": 0.8698036920101965,
             "workloads": 84
           },
           "emplace_back": {
-            "speedup": 0.3599329826511192,
+            "speedup": 0.33962586235401776,
             "workloads": 84
           },
           "pop_back": {
-            "speedup": 1.6250806410530152,
+            "speedup": 1.6015727064929244,
             "workloads": 84
           },
           "iterate": {
-            "speedup": 0.9844891357448745,
+            "speedup": 0.9832674146567159,
             "workloads": 84
           },
           "fill_then_drain": {
-            "speedup": 1.3411798240573596,
+            "speedup": 1.3051578421416599,
             "workloads": 84
           },
           "index": {
-            "speedup": 1.1553951569782424,
+            "speedup": 1.1542835391818083,
             "workloads": 80
           }
         }
       },
       "queue": {
-        "speedup": 0.6393919275530242,
+        "speedup": 0.6502567134638609,
         "operations": {
           "enqueue": {
-            "speedup": 0.35805462213566597,
-            "workloads": 84
-          },
-          "push_pop_pair": {
-            "speedup": 0.6479552335346827,
-            "workloads": 84
-          },
-          "fill_then_drain": {
-            "speedup": 0.5485619542751856,
+            "speedup": 0.3652381227500641,
             "workloads": 84
           },
           "dequeue": {
-            "speedup": 0.5855585089592834,
-            "workloads": 81
+            "speedup": 0.6174162947428821,
+            "workloads": 82
+          },
+          "push_pop_pair": {
+            "speedup": 0.6500510809369012,
+            "workloads": 84
+          },
+          "fill_then_drain": {
+            "speedup": 0.5636351389850357,
+            "workloads": 84
           },
           "front": {
-            "speedup": 0.9584004150835257,
+            "speedup": 0.9559328116085323,
             "workloads": 24
           },
           "back": {
-            "speedup": 0.9566776632052416,
+            "speedup": 0.957154322417617,
             "workloads": 24
           }
         }
       },
       "ring": {
-        "speedup": 0.753327097190715,
+        "speedup": 0.7326993728263477,
         "operations": {
           "push": {
-            "speedup": 0.21726085558073474,
+            "speedup": 0.21796127797374587,
             "workloads": 78
           },
-          "sequential": {
-            "speedup": 0.9820935166326757,
+          "push_pop_pair": {
+            "speedup": 0.5352088189223662,
             "workloads": 84
           },
-          "push_pop_pair": {
-            "speedup": 0.5564507826225704,
-            "workloads": 72
-          },
           "fill_then_drain": {
-            "speedup": 0.4534380725877435,
-            "workloads": 72
+            "speedup": 0.45047013678669307,
+            "workloads": 84
           },
           "bulk_push": {
-            "speedup": 3.5513765031819404,
+            "speedup": 3.6614272589813406,
             "workloads": 65
           },
+          "sequential": {
+            "speedup": 0.979588937178053,
+            "workloads": 82
+          },
           "pop": {
-            "speedup": 0.6206680249957293,
-            "workloads": 58
+            "speedup": 0.49551056479327926,
+            "workloads": 69
           },
           "front": {
-            "speedup": 0.9471173891919787,
+            "speedup": 0.9569981943302466,
             "workloads": 24
           },
           "back": {
-            "speedup": 0.9228470856222393,
+            "speedup": 0.9293506931052133,
             "workloads": 24
           }
         }
       },
       "hashmap": {
-        "speedup": 0.26825985653175344,
+        "speedup": 0.27020164185109696,
         "operations": {
           "insert": {
-            "speedup": 0.32687793212180927,
+            "speedup": 0.3269030682866895,
             "workloads": 84
           },
           "lookup_hit": {
-            "speedup": 0.1360127302013521,
+            "speedup": 0.1307719024728707,
             "workloads": 49
           },
           "lookup_copy": {
-            "speedup": 0.26484721910926956,
+            "speedup": 0.26360908315460063,
             "workloads": 66
           },
           "update": {
-            "speedup": 0.08181199847331144,
-            "workloads": 43
+            "speedup": 0.08110781652641447,
+            "workloads": 42
           },
           "erase": {
-            "speedup": 0.26796192521142165,
+            "speedup": 0.27811429042223795,
             "workloads": 84
           },
           "iterate": {
-            "speedup": 1.2621098418630798,
-            "workloads": 36
+            "speedup": 1.324641423819357,
+            "workloads": 32
           },
           "mixed": {
-            "speedup": 0.3068612106685191,
+            "speedup": 0.31227536814677237,
             "workloads": 84
           }
         }
       },
       "stack": {
-        "speedup": 1.1846495354918682,
+        "speedup": 1.167347684878493,
         "operations": {
           "push": {
-            "speedup": 1.1544609632920486,
+            "speedup": 1.146523903140045,
             "workloads": 84
           },
           "pop": {
-            "speedup": 1.1636814070658328,
+            "speedup": 1.2083631773427996,
             "workloads": 84
           },
           "push_pop_pair": {
-            "speedup": 1.3186411337147863,
+            "speedup": 1.311095507007444,
             "workloads": 84
           },
           "fill_then_drain": {
-            "speedup": 1.2659359940786787,
+            "speedup": 1.200288252573534,
             "workloads": 84
           },
           "top": {
-            "speedup": 1.0403937328799626,
+            "speedup": 0.9942615644073219,
             "workloads": 24
           }
         }
       }
     },
     "operation_record": {
-      "memkit": 10,
+      "memkit": 9,
       "etl": 20,
-      "tie": 2
+      "tie": 3
     },
     "workload_record": {
-      "memkit": 513,
-      "etl": 1293,
-      "tie": 358,
-      "unmeasured": 872
+      "memkit": 505,
+      "etl": 1342,
+      "tie": 346,
+      "unmeasured": 965
     },
     "memkit_advantages": [
       {
@@ -187,9 +187,9 @@
         "operation": "bulk_push",
         "element": "uint32_t",
         "capacity": 512,
-        "mk_median_ns": 0.0516,
-        "etl_median_ns": 0.7434,
-        "speedup": 14.403,
+        "mk_median_ns": 0.0445,
+        "etl_median_ns": 0.7219,
+        "speedup": 16.2294,
         "mk_ram": 2128,
         "etl_ram": 2088
       },
@@ -197,10 +197,32 @@
         "container": "ring",
         "operation": "bulk_push",
         "element": "uint32_t",
+        "capacity": 1024,
+        "mk_median_ns": 0.0445,
+        "etl_median_ns": 0.669,
+        "speedup": 15.0406,
+        "mk_ram": 4176,
+        "etl_ram": 4136
+      },
+      {
+        "container": "queue",
+        "operation": "dequeue",
+        "element": "uint8_t",
+        "capacity": 8,
+        "mk_median_ns": 0.0999,
+        "etl_median_ns": 1.3854,
+        "speedup": 13.8609,
+        "mk_ram": 96,
+        "etl_ram": 32
+      },
+      {
+        "container": "ring",
+        "operation": "bulk_push",
+        "element": "uint32_t",
         "capacity": 256,
-        "mk_median_ns": 0.0543,
-        "etl_median_ns": 0.7239,
-        "speedup": 13.3221,
+        "mk_median_ns": 0.0471,
+        "etl_median_ns": 0.6466,
+        "speedup": 13.7363,
         "mk_ram": 1104,
         "etl_ram": 1064
       },
@@ -209,9 +231,9 @@
         "operation": "bulk_push",
         "element": "uint32_t",
         "capacity": 128,
-        "mk_median_ns": 0.0568,
-        "etl_median_ns": 0.6809,
-        "speedup": 11.9921,
+        "mk_median_ns": 0.0515,
+        "etl_median_ns": 0.6134,
+        "speedup": 11.9101,
         "mk_ram": 592,
         "etl_ram": 552
       },
@@ -219,21 +241,10 @@
         "container": "ring",
         "operation": "bulk_push",
         "element": "uint32_t",
-        "capacity": 1024,
-        "mk_median_ns": 0.0679,
-        "etl_median_ns": 0.7535,
-        "speedup": 11.0942,
-        "mk_ram": 4176,
-        "etl_ram": 4136
-      },
-      {
-        "container": "ring",
-        "operation": "bulk_push",
-        "element": "uint32_t",
         "capacity": 100,
-        "mk_median_ns": 0.0591,
-        "etl_median_ns": 0.6362,
-        "speedup": 10.7648,
+        "mk_median_ns": 0.058,
+        "etl_median_ns": 0.6497,
+        "speedup": 11.1921,
         "mk_ram": 480,
         "etl_ram": 440
       },
@@ -242,9 +253,9 @@
         "operation": "bulk_push",
         "element": "uint8_t",
         "capacity": 32,
-        "mk_median_ns": 0.1633,
-        "etl_median_ns": 1.7341,
-        "speedup": 10.6191,
+        "mk_median_ns": 0.1476,
+        "etl_median_ns": 1.5914,
+        "speedup": 10.7815,
         "mk_ram": 112,
         "etl_ram": 72
       },
@@ -253,9 +264,9 @@
         "operation": "bulk_push",
         "element": "uint8_t",
         "capacity": 31,
-        "mk_median_ns": 0.1735,
-        "etl_median_ns": 1.7652,
-        "speedup": 10.1753,
+        "mk_median_ns": 0.1557,
+        "etl_median_ns": 1.5935,
+        "speedup": 10.2312,
         "mk_ram": 111,
         "etl_ram": 64
       },
@@ -263,34 +274,23 @@
         "container": "vector",
         "operation": "pop_back",
         "element": "uint8_t",
-        "capacity": 63,
-        "mk_median_ns": 0.2828,
-        "etl_median_ns": 2.45,
-        "speedup": 8.6627,
-        "mk_ram": 135,
-        "etl_ram": 88
+        "capacity": 100,
+        "mk_median_ns": 0.2854,
+        "etl_median_ns": 2.5167,
+        "speedup": 8.8181,
+        "mk_ram": 172,
+        "etl_ram": 128
       },
       {
         "container": "vector",
         "operation": "pop_back",
         "element": "uint8_t",
         "capacity": 64,
-        "mk_median_ns": 0.2829,
-        "etl_median_ns": 2.4045,
-        "speedup": 8.4994,
+        "mk_median_ns": 0.3161,
+        "etl_median_ns": 2.6395,
+        "speedup": 8.3491,
         "mk_ram": 136,
         "etl_ram": 88
-      },
-      {
-        "container": "vector",
-        "operation": "pop_back",
-        "element": "uint8_t",
-        "capacity": 256,
-        "mk_median_ns": 0.3255,
-        "etl_median_ns": 2.668,
-        "speedup": 8.1977,
-        "mk_ram": 328,
-        "etl_ram": 280
       }
     ],
     "memkit_disadvantages": [
@@ -298,111 +298,111 @@
         "container": "hashmap",
         "operation": "lookup_copy",
         "element": "uint64_t",
-        "capacity": 1024,
-        "mk_median_ns": 58.022,
-        "etl_median_ns": 2.9297,
-        "speedup": 0.0505,
-        "mk_ram": 16712,
-        "etl_ram": 41040
+        "capacity": 512,
+        "mk_median_ns": 59.4259,
+        "etl_median_ns": 2.9562,
+        "speedup": 0.0497,
+        "mk_ram": 8552,
+        "etl_ram": 20560
       },
       {
         "container": "hashmap",
         "operation": "lookup_copy",
         "element": "uint64_t",
-        "capacity": 512,
-        "mk_median_ns": 58.0099,
-        "etl_median_ns": 2.9562,
-        "speedup": 0.051,
-        "mk_ram": 8520,
-        "etl_ram": 20560
+        "capacity": 1024,
+        "mk_median_ns": 60.1257,
+        "etl_median_ns": 3.0538,
+        "speedup": 0.0508,
+        "mk_ram": 16744,
+        "etl_ram": 41040
       },
       {
         "container": "hashmap",
         "operation": "update",
-        "element": "Pod16",
-        "capacity": 63,
-        "mk_median_ns": 24.0424,
-        "etl_median_ns": 1.2936,
-        "speedup": 0.0538,
-        "mk_ram": 1840,
-        "etl_ram": 3104
+        "element": "uint8_t",
+        "capacity": 64,
+        "mk_median_ns": 15.6105,
+        "etl_median_ns": 0.8361,
+        "speedup": 0.0536,
+        "mk_ram": 1128,
+        "etl_ram": 2128
       },
       {
         "container": "hashmap",
         "operation": "lookup_copy",
         "element": "uint32_t",
         "capacity": 256,
-        "mk_median_ns": 33.679,
-        "etl_median_ns": 1.8398,
-        "speedup": 0.0546,
-        "mk_ram": 3400,
+        "mk_median_ns": 32.8137,
+        "etl_median_ns": 1.811,
+        "speedup": 0.0552,
+        "mk_ram": 3432,
         "etl_ram": 8272
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_copy",
-        "element": "uint8_t",
-        "capacity": 63,
-        "mk_median_ns": 21.2264,
-        "etl_median_ns": 1.1938,
-        "speedup": 0.0562,
-        "mk_ram": 1084,
-        "etl_ram": 2096
-      },
-      {
-        "container": "hashmap",
-        "operation": "update",
-        "element": "uint64_t",
-        "capacity": 16,
-        "mk_median_ns": 7.6666,
-        "etl_median_ns": 0.4313,
-        "speedup": 0.0563,
-        "mk_ram": 584,
-        "etl_ram": 720
-      },
-      {
-        "container": "ring",
-        "operation": "push",
-        "element": "uint64_t",
-        "capacity": 32,
-        "mk_median_ns": 7.1779,
-        "etl_median_ns": 0.4071,
-        "speedup": 0.0567,
-        "mk_ram": 336,
-        "etl_ram": 296
       },
       {
         "container": "hashmap",
         "operation": "update",
         "element": "uint32_t",
         "capacity": 64,
-        "mk_median_ns": 15.5855,
-        "etl_median_ns": 0.8923,
-        "speedup": 0.0573,
-        "mk_ram": 1096,
+        "mk_median_ns": 15.5793,
+        "etl_median_ns": 0.8674,
+        "speedup": 0.0557,
+        "mk_ram": 1128,
         "etl_ram": 2128
       },
       {
-        "container": "ring",
-        "operation": "push",
-        "element": "uint64_t",
-        "capacity": 31,
-        "mk_median_ns": 7.0312,
-        "etl_median_ns": 0.4065,
-        "speedup": 0.0578,
-        "mk_ram": 328,
-        "etl_ram": 288
+        "container": "hashmap",
+        "operation": "lookup_copy",
+        "element": "uint8_t",
+        "capacity": 63,
+        "mk_median_ns": 20.7148,
+        "etl_median_ns": 1.1668,
+        "speedup": 0.0563,
+        "mk_ram": 1116,
+        "etl_ram": 2096
       },
       {
         "container": "ring",
         "operation": "push",
         "element": "uint32_t",
         "capacity": 31,
-        "mk_median_ns": 7.7345,
-        "etl_median_ns": 0.4544,
-        "speedup": 0.0587,
+        "mk_median_ns": 7.0905,
+        "etl_median_ns": 0.4054,
+        "speedup": 0.0572,
         "mk_ram": 204,
         "etl_ram": 160
+      },
+      {
+        "container": "hashmap",
+        "operation": "update",
+        "element": "uint64_t",
+        "capacity": 16,
+        "mk_median_ns": 8.1083,
+        "etl_median_ns": 0.4646,
+        "speedup": 0.0573,
+        "mk_ram": 616,
+        "etl_ram": 720
+      },
+      {
+        "container": "ring",
+        "operation": "push",
+        "element": "uint64_t",
+        "capacity": 31,
+        "mk_median_ns": 6.8137,
+        "etl_median_ns": 0.3992,
+        "speedup": 0.0586,
+        "mk_ram": 328,
+        "etl_ram": 288
+      },
+      {
+        "container": "hashmap",
+        "operation": "update",
+        "element": "uint64_t",
+        "capacity": 64,
+        "mk_median_ns": 15.5001,
+        "etl_median_ns": 0.911,
+        "speedup": 0.0588,
+        "mk_ram": 1384,
+        "etl_ram": 2640
       }
     ]
   },
@@ -987,9 +987,9 @@
       "container": "hashmap",
       "element": "uint32_t",
       "capacity": 16,
-      "mk_ram": 520,
+      "mk_ram": 552,
       "etl_ram": 592,
-      "mk_object": 328,
+      "mk_object": 360,
       "etl_object": 592,
       "mk_storage": 192,
       "etl_storage": 0,
@@ -999,9 +999,9 @@
       "container": "hashmap",
       "element": "uint32_t",
       "capacity": 64,
-      "mk_ram": 1096,
+      "mk_ram": 1128,
       "etl_ram": 2128,
-      "mk_object": 328,
+      "mk_object": 360,
       "etl_object": 2128,
       "mk_storage": 768,
       "etl_storage": 0,
@@ -1011,9 +1011,9 @@
       "container": "hashmap",
       "element": "uint32_t",
       "capacity": 256,
-      "mk_ram": 3400,
+      "mk_ram": 3432,
       "etl_ram": 8272,
-      "mk_object": 328,
+      "mk_object": 360,
       "etl_object": 8272,
       "mk_storage": 3072,
       "etl_storage": 0,
@@ -1023,9 +1023,9 @@
       "container": "hashmap",
       "element": "uint32_t",
       "capacity": 1024,
-      "mk_ram": 12616,
+      "mk_ram": 12648,
       "etl_ram": 32848,
-      "mk_object": 328,
+      "mk_object": 360,
       "etl_object": 32848,
       "mk_storage": 12288,
       "etl_storage": 0,
@@ -1035,9 +1035,9 @@
       "container": "hashmap",
       "element": "Pod32",
       "capacity": 16,
-      "mk_ram": 968,
+      "mk_ram": 1000,
       "etl_ram": 1104,
-      "mk_object": 328,
+      "mk_object": 360,
       "etl_object": 1104,
       "mk_storage": 640,
       "etl_storage": 0,
@@ -1047,9 +1047,9 @@
       "container": "hashmap",
       "element": "Pod32",
       "capacity": 64,
-      "mk_ram": 2888,
+      "mk_ram": 2920,
       "etl_ram": 4176,
-      "mk_object": 328,
+      "mk_object": 360,
       "etl_object": 4176,
       "mk_storage": 2560,
       "etl_storage": 0,
@@ -1059,9 +1059,9 @@
       "container": "hashmap",
       "element": "Pod32",
       "capacity": 256,
-      "mk_ram": 10568,
+      "mk_ram": 10600,
       "etl_ram": 16464,
-      "mk_object": 328,
+      "mk_object": 360,
       "etl_object": 16464,
       "mk_storage": 10240,
       "etl_storage": 0,
@@ -1071,9 +1071,9 @@
       "container": "hashmap",
       "element": "Pod32",
       "capacity": 1024,
-      "mk_ram": 41288,
+      "mk_ram": 41320,
       "etl_ram": 65616,
-      "mk_object": 328,
+      "mk_object": 360,
       "etl_object": 65616,
       "mk_storage": 40960,
       "etl_storage": 0,
@@ -1083,9 +1083,9 @@
       "container": "hashmap",
       "element": "Pod64",
       "capacity": 16,
-      "mk_ram": 1480,
+      "mk_ram": 1512,
       "etl_ram": 1616,
-      "mk_object": 328,
+      "mk_object": 360,
       "etl_object": 1616,
       "mk_storage": 1152,
       "etl_storage": 0,
@@ -1095,9 +1095,9 @@
       "container": "hashmap",
       "element": "Pod64",
       "capacity": 64,
-      "mk_ram": 4936,
+      "mk_ram": 4968,
       "etl_ram": 6224,
-      "mk_object": 328,
+      "mk_object": 360,
       "etl_object": 6224,
       "mk_storage": 4608,
       "etl_storage": 0,
@@ -1107,9 +1107,9 @@
       "container": "hashmap",
       "element": "Pod64",
       "capacity": 256,
-      "mk_ram": 18760,
+      "mk_ram": 18792,
       "etl_ram": 24656,
-      "mk_object": 328,
+      "mk_object": 360,
       "etl_object": 24656,
       "mk_storage": 18432,
       "etl_storage": 0,
@@ -1119,9 +1119,9 @@
       "container": "hashmap",
       "element": "Pod64",
       "capacity": 1024,
-      "mk_ram": 74056,
+      "mk_ram": 74088,
       "etl_ram": 98384,
-      "mk_object": 328,
+      "mk_object": 360,
       "etl_object": 98384,
       "mk_storage": 73728,
       "etl_storage": 0,
@@ -1131,9 +1131,9 @@
       "container": "hashmap",
       "element": "NonTrivial",
       "capacity": 16,
-      "mk_ram": 584,
+      "mk_ram": 616,
       "etl_ram": 720,
-      "mk_object": 328,
+      "mk_object": 360,
       "etl_object": 720,
       "mk_storage": 256,
       "etl_storage": 0,
@@ -1143,9 +1143,9 @@
       "container": "hashmap",
       "element": "NonTrivial",
       "capacity": 64,
-      "mk_ram": 1352,
+      "mk_ram": 1384,
       "etl_ram": 2640,
-      "mk_object": 328,
+      "mk_object": 360,
       "etl_object": 2640,
       "mk_storage": 1024,
       "etl_storage": 0,
@@ -1155,9 +1155,9 @@
       "container": "hashmap",
       "element": "NonTrivial",
       "capacity": 256,
-      "mk_ram": 4424,
+      "mk_ram": 4456,
       "etl_ram": 10320,
-      "mk_object": 328,
+      "mk_object": 360,
       "etl_object": 10320,
       "mk_storage": 4096,
       "etl_storage": 0,
@@ -1167,9 +1167,9 @@
       "container": "hashmap",
       "element": "NonTrivial",
       "capacity": 1024,
-      "mk_ram": 16712,
+      "mk_ram": 16744,
       "etl_ram": 41040,
-      "mk_object": 328,
+      "mk_object": 360,
       "etl_object": 41040,
       "mk_storage": 16384,
       "etl_storage": 0,
@@ -1392,9 +1392,9 @@
     },
     {
       "container": "hashmap",
-      "mk_text": 3808,
+      "mk_text": 3976,
       "etl_text": 1492,
-      "mk_incremental": 3800,
+      "mk_incremental": 3968,
       "etl_incremental": 1484
     },
     {
@@ -1408,2317 +1408,91 @@
   "correctness": {
     "counts": {
       "unsupported": 876,
-      "pass": 5208,
-      "fail": 278,
+      "pass": 5366,
       "not_comparable": 228
     },
-    "failures": [
-      {
-        "container": "ring",
-        "operation": "bulk_wrapped",
-        "element": "uint8_t",
-        "capacity": "8",
-        "scenario": "primary",
-        "notes": "writable_contiguous length is wrong. After fill+pop half got 18446744073709551612 expected 4 (head<tail underflows). After partial fill got 6 expected 4 (head>=tail reports total free; not the contiguous run)."
-      },
-      {
-        "container": "ring",
-        "operation": "bulk_wrapped",
-        "element": "uint8_t",
-        "capacity": "16",
-        "scenario": "primary",
-        "notes": "writable_contiguous length is wrong. After fill+pop half got 18446744073709551608 expected 8 (head<tail underflows). After partial fill got 12 expected 8 (head>=tail reports total free; not the contiguous run)."
-      },
-      {
-        "container": "ring",
-        "operation": "bulk_wrapped",
-        "element": "uint8_t",
-        "capacity": "32",
-        "scenario": "primary",
-        "notes": "writable_contiguous length is wrong. After fill+pop half got 18446744073709551600 expected 16 (head<tail underflows). After partial fill got 24 expected 16 (head>=tail reports total free; not the contiguous run)."
-      },
-      {
-        "container": "ring",
-        "operation": "bulk_wrapped",
-        "element": "uint8_t",
-        "capacity": "64",
-        "scenario": "primary",
-        "notes": "writable_contiguous length is wrong. After fill+pop half got 18446744073709551584 expected 32 (head<tail underflows). After partial fill got 48 expected 32 (head>=tail reports total free; not the contiguous run)."
-      },
-      {
-        "container": "ring",
-        "operation": "bulk_wrapped",
-        "element": "uint8_t",
-        "capacity": "128",
-        "scenario": "primary",
-        "notes": "writable_contiguous length is wrong. After fill+pop half got 18446744073709551552 expected 64 (head<tail underflows). After partial fill got 96 expected 64 (head>=tail reports total free; not the contiguous run)."
-      },
-      {
-        "container": "ring",
-        "operation": "bulk_wrapped",
-        "element": "uint8_t",
-        "capacity": "256",
-        "scenario": "primary",
-        "notes": "writable_contiguous length is wrong. After fill+pop half got 18446744073709551488 expected 128 (head<tail underflows). After partial fill got 192 expected 128 (head>=tail reports total free; not the contiguous run)."
-      },
-      {
-        "container": "ring",
-        "operation": "bulk_wrapped",
-        "element": "uint8_t",
-        "capacity": "512",
-        "scenario": "primary",
-        "notes": "writable_contiguous length is wrong. After fill+pop half got 18446744073709551360 expected 256 (head<tail underflows). After partial fill got 384 expected 256 (head>=tail reports total free; not the contiguous run)."
-      },
-      {
-        "container": "ring",
-        "operation": "bulk_wrapped",
-        "element": "uint8_t",
-        "capacity": "1024",
-        "scenario": "primary",
-        "notes": "writable_contiguous length is wrong. After fill+pop half got 18446744073709551104 expected 512 (head<tail underflows). After partial fill got 768 expected 512 (head>=tail reports total free; not the contiguous run)."
-      },
-      {
-        "container": "ring",
-        "operation": "bulk_wrapped",
-        "element": "uint8_t",
-        "capacity": "15",
-        "scenario": "primary",
-        "notes": "writable_contiguous length is wrong. After fill+pop half got 18446744073709551609 expected 7 (head<tail underflows). After partial fill got 11 expected 8 (head>=tail reports total free; not the contiguous run)."
-      },
-      {
-        "container": "ring",
-        "operation": "bulk_wrapped",
-        "element": "uint8_t",
-        "capacity": "31",
-        "scenario": "primary",
-        "notes": "writable_contiguous length is wrong. After fill+pop half got 18446744073709551601 expected 15 (head<tail underflows). After partial fill got 23 expected 16 (head>=tail reports total free; not the contiguous run)."
-      },
-      {
-        "container": "ring",
-        "operation": "bulk_wrapped",
-        "element": "uint8_t",
-        "capacity": "63",
-        "scenario": "primary",
-        "notes": "writable_contiguous length is wrong. After fill+pop half got 18446744073709551585 expected 31 (head<tail underflows). After partial fill got 47 expected 32 (head>=tail reports total free; not the contiguous run)."
-      },
-      {
-        "container": "ring",
-        "operation": "bulk_wrapped",
-        "element": "uint8_t",
-        "capacity": "100",
-        "scenario": "primary",
-        "notes": "writable_contiguous length is wrong. After fill+pop half got 18446744073709551566 expected 50 (head<tail underflows). After partial fill got 75 expected 50 (head>=tail reports total free; not the contiguous run)."
-      },
-      {
-        "container": "ring",
-        "operation": "bulk_wrapped",
-        "element": "uint32_t",
-        "capacity": "8",
-        "scenario": "primary",
-        "notes": "writable_contiguous length is wrong. After fill+pop half got 18446744073709551612 expected 4 (head<tail underflows). After partial fill got 6 expected 4 (head>=tail reports total free; not the contiguous run)."
-      },
-      {
-        "container": "ring",
-        "operation": "bulk_wrapped",
-        "element": "uint32_t",
-        "capacity": "16",
-        "scenario": "primary",
-        "notes": "writable_contiguous length is wrong. After fill+pop half got 18446744073709551608 expected 8 (head<tail underflows). After partial fill got 12 expected 8 (head>=tail reports total free; not the contiguous run)."
-      },
-      {
-        "container": "ring",
-        "operation": "bulk_wrapped",
-        "element": "uint32_t",
-        "capacity": "32",
-        "scenario": "primary",
-        "notes": "writable_contiguous length is wrong. After fill+pop half got 18446744073709551600 expected 16 (head<tail underflows). After partial fill got 24 expected 16 (head>=tail reports total free; not the contiguous run)."
-      },
-      {
-        "container": "ring",
-        "operation": "bulk_wrapped",
-        "element": "uint32_t",
-        "capacity": "64",
-        "scenario": "primary",
-        "notes": "writable_contiguous length is wrong. After fill+pop half got 18446744073709551584 expected 32 (head<tail underflows). After partial fill got 48 expected 32 (head>=tail reports total free; not the contiguous run)."
-      },
-      {
-        "container": "ring",
-        "operation": "bulk_wrapped",
-        "element": "uint32_t",
-        "capacity": "128",
-        "scenario": "primary",
-        "notes": "writable_contiguous length is wrong. After fill+pop half got 18446744073709551552 expected 64 (head<tail underflows). After partial fill got 96 expected 64 (head>=tail reports total free; not the contiguous run)."
-      },
-      {
-        "container": "ring",
-        "operation": "bulk_wrapped",
-        "element": "uint32_t",
-        "capacity": "256",
-        "scenario": "primary",
-        "notes": "writable_contiguous length is wrong. After fill+pop half got 18446744073709551488 expected 128 (head<tail underflows). After partial fill got 192 expected 128 (head>=tail reports total free; not the contiguous run)."
-      },
-      {
-        "container": "ring",
-        "operation": "bulk_wrapped",
-        "element": "uint32_t",
-        "capacity": "512",
-        "scenario": "primary",
-        "notes": "writable_contiguous length is wrong. After fill+pop half got 18446744073709551360 expected 256 (head<tail underflows). After partial fill got 384 expected 256 (head>=tail reports total free; not the contiguous run)."
-      },
-      {
-        "container": "ring",
-        "operation": "bulk_wrapped",
-        "element": "uint32_t",
-        "capacity": "1024",
-        "scenario": "primary",
-        "notes": "writable_contiguous length is wrong. After fill+pop half got 18446744073709551104 expected 512 (head<tail underflows). After partial fill got 768 expected 512 (head>=tail reports total free; not the contiguous run)."
-      },
-      {
-        "container": "ring",
-        "operation": "bulk_wrapped",
-        "element": "uint32_t",
-        "capacity": "15",
-        "scenario": "primary",
-        "notes": "writable_contiguous length is wrong. After fill+pop half got 18446744073709551609 expected 7 (head<tail underflows). After partial fill got 11 expected 8 (head>=tail reports total free; not the contiguous run)."
-      },
-      {
-        "container": "ring",
-        "operation": "bulk_wrapped",
-        "element": "uint32_t",
-        "capacity": "31",
-        "scenario": "primary",
-        "notes": "writable_contiguous length is wrong. After fill+pop half got 18446744073709551601 expected 15 (head<tail underflows). After partial fill got 23 expected 16 (head>=tail reports total free; not the contiguous run)."
-      },
-      {
-        "container": "ring",
-        "operation": "bulk_wrapped",
-        "element": "uint32_t",
-        "capacity": "63",
-        "scenario": "primary",
-        "notes": "writable_contiguous length is wrong. After fill+pop half got 18446744073709551585 expected 31 (head<tail underflows). After partial fill got 47 expected 32 (head>=tail reports total free; not the contiguous run)."
-      },
-      {
-        "container": "ring",
-        "operation": "bulk_wrapped",
-        "element": "uint32_t",
-        "capacity": "100",
-        "scenario": "primary",
-        "notes": "writable_contiguous length is wrong. After fill+pop half got 18446744073709551566 expected 50 (head<tail underflows). After partial fill got 75 expected 50 (head>=tail reports total free; not the contiguous run)."
-      },
-      {
-        "container": "ring",
-        "operation": "bulk_wrapped",
-        "element": "uint64_t",
-        "capacity": "8",
-        "scenario": "primary",
-        "notes": "writable_contiguous length is wrong. After fill+pop half got 18446744073709551612 expected 4 (head<tail underflows). After partial fill got 6 expected 4 (head>=tail reports total free; not the contiguous run)."
-      },
-      {
-        "container": "ring",
-        "operation": "bulk_wrapped",
-        "element": "uint64_t",
-        "capacity": "16",
-        "scenario": "primary",
-        "notes": "writable_contiguous length is wrong. After fill+pop half got 18446744073709551608 expected 8 (head<tail underflows). After partial fill got 12 expected 8 (head>=tail reports total free; not the contiguous run)."
-      },
-      {
-        "container": "ring",
-        "operation": "bulk_wrapped",
-        "element": "uint64_t",
-        "capacity": "32",
-        "scenario": "primary",
-        "notes": "writable_contiguous length is wrong. After fill+pop half got 18446744073709551600 expected 16 (head<tail underflows). After partial fill got 24 expected 16 (head>=tail reports total free; not the contiguous run)."
-      },
-      {
-        "container": "ring",
-        "operation": "bulk_wrapped",
-        "element": "uint64_t",
-        "capacity": "64",
-        "scenario": "primary",
-        "notes": "writable_contiguous length is wrong. After fill+pop half got 18446744073709551584 expected 32 (head<tail underflows). After partial fill got 48 expected 32 (head>=tail reports total free; not the contiguous run)."
-      },
-      {
-        "container": "ring",
-        "operation": "bulk_wrapped",
-        "element": "uint64_t",
-        "capacity": "128",
-        "scenario": "primary",
-        "notes": "writable_contiguous length is wrong. After fill+pop half got 18446744073709551552 expected 64 (head<tail underflows). After partial fill got 96 expected 64 (head>=tail reports total free; not the contiguous run)."
-      },
-      {
-        "container": "ring",
-        "operation": "bulk_wrapped",
-        "element": "uint64_t",
-        "capacity": "256",
-        "scenario": "primary",
-        "notes": "writable_contiguous length is wrong. After fill+pop half got 18446744073709551488 expected 128 (head<tail underflows). After partial fill got 192 expected 128 (head>=tail reports total free; not the contiguous run)."
-      },
-      {
-        "container": "ring",
-        "operation": "bulk_wrapped",
-        "element": "uint64_t",
-        "capacity": "512",
-        "scenario": "primary",
-        "notes": "writable_contiguous length is wrong. After fill+pop half got 18446744073709551360 expected 256 (head<tail underflows). After partial fill got 384 expected 256 (head>=tail reports total free; not the contiguous run)."
-      },
-      {
-        "container": "ring",
-        "operation": "bulk_wrapped",
-        "element": "uint64_t",
-        "capacity": "1024",
-        "scenario": "primary",
-        "notes": "writable_contiguous length is wrong. After fill+pop half got 18446744073709551104 expected 512 (head<tail underflows). After partial fill got 768 expected 512 (head>=tail reports total free; not the contiguous run)."
-      },
-      {
-        "container": "ring",
-        "operation": "bulk_wrapped",
-        "element": "uint64_t",
-        "capacity": "15",
-        "scenario": "primary",
-        "notes": "writable_contiguous length is wrong. After fill+pop half got 18446744073709551609 expected 7 (head<tail underflows). After partial fill got 11 expected 8 (head>=tail reports total free; not the contiguous run)."
-      },
-      {
-        "container": "ring",
-        "operation": "bulk_wrapped",
-        "element": "uint64_t",
-        "capacity": "31",
-        "scenario": "primary",
-        "notes": "writable_contiguous length is wrong. After fill+pop half got 18446744073709551601 expected 15 (head<tail underflows). After partial fill got 23 expected 16 (head>=tail reports total free; not the contiguous run)."
-      },
-      {
-        "container": "ring",
-        "operation": "bulk_wrapped",
-        "element": "uint64_t",
-        "capacity": "63",
-        "scenario": "primary",
-        "notes": "writable_contiguous length is wrong. After fill+pop half got 18446744073709551585 expected 31 (head<tail underflows). After partial fill got 47 expected 32 (head>=tail reports total free; not the contiguous run)."
-      },
-      {
-        "container": "ring",
-        "operation": "bulk_wrapped",
-        "element": "uint64_t",
-        "capacity": "100",
-        "scenario": "primary",
-        "notes": "writable_contiguous length is wrong. After fill+pop half got 18446744073709551566 expected 50 (head<tail underflows). After partial fill got 75 expected 50 (head>=tail reports total free; not the contiguous run)."
-      },
-      {
-        "container": "ring",
-        "operation": "bulk_wrapped",
-        "element": "Pod16",
-        "capacity": "8",
-        "scenario": "primary",
-        "notes": "writable_contiguous length is wrong. After fill+pop half got 18446744073709551612 expected 4 (head<tail underflows). After partial fill got 6 expected 4 (head>=tail reports total free; not the contiguous run)."
-      },
-      {
-        "container": "ring",
-        "operation": "bulk_wrapped",
-        "element": "Pod16",
-        "capacity": "16",
-        "scenario": "primary",
-        "notes": "writable_contiguous length is wrong. After fill+pop half got 18446744073709551608 expected 8 (head<tail underflows). After partial fill got 12 expected 8 (head>=tail reports total free; not the contiguous run)."
-      },
-      {
-        "container": "ring",
-        "operation": "bulk_wrapped",
-        "element": "Pod16",
-        "capacity": "32",
-        "scenario": "primary",
-        "notes": "writable_contiguous length is wrong. After fill+pop half got 18446744073709551600 expected 16 (head<tail underflows). After partial fill got 24 expected 16 (head>=tail reports total free; not the contiguous run)."
-      },
-      {
-        "container": "ring",
-        "operation": "bulk_wrapped",
-        "element": "Pod16",
-        "capacity": "64",
-        "scenario": "primary",
-        "notes": "writable_contiguous length is wrong. After fill+pop half got 18446744073709551584 expected 32 (head<tail underflows). After partial fill got 48 expected 32 (head>=tail reports total free; not the contiguous run)."
-      },
-      {
-        "container": "ring",
-        "operation": "bulk_wrapped",
-        "element": "Pod16",
-        "capacity": "128",
-        "scenario": "primary",
-        "notes": "writable_contiguous length is wrong. After fill+pop half got 18446744073709551552 expected 64 (head<tail underflows). After partial fill got 96 expected 64 (head>=tail reports total free; not the contiguous run)."
-      },
-      {
-        "container": "ring",
-        "operation": "bulk_wrapped",
-        "element": "Pod16",
-        "capacity": "256",
-        "scenario": "primary",
-        "notes": "writable_contiguous length is wrong. After fill+pop half got 18446744073709551488 expected 128 (head<tail underflows). After partial fill got 192 expected 128 (head>=tail reports total free; not the contiguous run)."
-      },
-      {
-        "container": "ring",
-        "operation": "bulk_wrapped",
-        "element": "Pod16",
-        "capacity": "512",
-        "scenario": "primary",
-        "notes": "writable_contiguous length is wrong. After fill+pop half got 18446744073709551360 expected 256 (head<tail underflows). After partial fill got 384 expected 256 (head>=tail reports total free; not the contiguous run)."
-      },
-      {
-        "container": "ring",
-        "operation": "bulk_wrapped",
-        "element": "Pod16",
-        "capacity": "1024",
-        "scenario": "primary",
-        "notes": "writable_contiguous length is wrong. After fill+pop half got 18446744073709551104 expected 512 (head<tail underflows). After partial fill got 768 expected 512 (head>=tail reports total free; not the contiguous run)."
-      },
-      {
-        "container": "ring",
-        "operation": "bulk_wrapped",
-        "element": "Pod16",
-        "capacity": "15",
-        "scenario": "primary",
-        "notes": "writable_contiguous length is wrong. After fill+pop half got 18446744073709551609 expected 7 (head<tail underflows). After partial fill got 11 expected 8 (head>=tail reports total free; not the contiguous run)."
-      },
-      {
-        "container": "ring",
-        "operation": "bulk_wrapped",
-        "element": "Pod16",
-        "capacity": "31",
-        "scenario": "primary",
-        "notes": "writable_contiguous length is wrong. After fill+pop half got 18446744073709551601 expected 15 (head<tail underflows). After partial fill got 23 expected 16 (head>=tail reports total free; not the contiguous run)."
-      },
-      {
-        "container": "ring",
-        "operation": "bulk_wrapped",
-        "element": "Pod16",
-        "capacity": "63",
-        "scenario": "primary",
-        "notes": "writable_contiguous length is wrong. After fill+pop half got 18446744073709551585 expected 31 (head<tail underflows). After partial fill got 47 expected 32 (head>=tail reports total free; not the contiguous run)."
-      },
-      {
-        "container": "ring",
-        "operation": "bulk_wrapped",
-        "element": "Pod16",
-        "capacity": "100",
-        "scenario": "primary",
-        "notes": "writable_contiguous length is wrong. After fill+pop half got 18446744073709551566 expected 50 (head<tail underflows). After partial fill got 75 expected 50 (head>=tail reports total free; not the contiguous run)."
-      },
-      {
-        "container": "ring",
-        "operation": "bulk_wrapped",
-        "element": "Pod32",
-        "capacity": "8",
-        "scenario": "primary",
-        "notes": "writable_contiguous length is wrong. After fill+pop half got 18446744073709551612 expected 4 (head<tail underflows). After partial fill got 6 expected 4 (head>=tail reports total free; not the contiguous run)."
-      },
-      {
-        "container": "ring",
-        "operation": "bulk_wrapped",
-        "element": "Pod32",
-        "capacity": "16",
-        "scenario": "primary",
-        "notes": "writable_contiguous length is wrong. After fill+pop half got 18446744073709551608 expected 8 (head<tail underflows). After partial fill got 12 expected 8 (head>=tail reports total free; not the contiguous run)."
-      },
-      {
-        "container": "ring",
-        "operation": "bulk_wrapped",
-        "element": "Pod32",
-        "capacity": "32",
-        "scenario": "primary",
-        "notes": "writable_contiguous length is wrong. After fill+pop half got 18446744073709551600 expected 16 (head<tail underflows). After partial fill got 24 expected 16 (head>=tail reports total free; not the contiguous run)."
-      },
-      {
-        "container": "ring",
-        "operation": "bulk_wrapped",
-        "element": "Pod32",
-        "capacity": "64",
-        "scenario": "primary",
-        "notes": "writable_contiguous length is wrong. After fill+pop half got 18446744073709551584 expected 32 (head<tail underflows). After partial fill got 48 expected 32 (head>=tail reports total free; not the contiguous run)."
-      },
-      {
-        "container": "ring",
-        "operation": "bulk_wrapped",
-        "element": "Pod32",
-        "capacity": "128",
-        "scenario": "primary",
-        "notes": "writable_contiguous length is wrong. After fill+pop half got 18446744073709551552 expected 64 (head<tail underflows). After partial fill got 96 expected 64 (head>=tail reports total free; not the contiguous run)."
-      },
-      {
-        "container": "ring",
-        "operation": "bulk_wrapped",
-        "element": "Pod32",
-        "capacity": "256",
-        "scenario": "primary",
-        "notes": "writable_contiguous length is wrong. After fill+pop half got 18446744073709551488 expected 128 (head<tail underflows). After partial fill got 192 expected 128 (head>=tail reports total free; not the contiguous run)."
-      },
-      {
-        "container": "ring",
-        "operation": "bulk_wrapped",
-        "element": "Pod32",
-        "capacity": "512",
-        "scenario": "primary",
-        "notes": "writable_contiguous length is wrong. After fill+pop half got 18446744073709551360 expected 256 (head<tail underflows). After partial fill got 384 expected 256 (head>=tail reports total free; not the contiguous run)."
-      },
-      {
-        "container": "ring",
-        "operation": "bulk_wrapped",
-        "element": "Pod32",
-        "capacity": "1024",
-        "scenario": "primary",
-        "notes": "writable_contiguous length is wrong. After fill+pop half got 18446744073709551104 expected 512 (head<tail underflows). After partial fill got 768 expected 512 (head>=tail reports total free; not the contiguous run)."
-      },
-      {
-        "container": "ring",
-        "operation": "bulk_wrapped",
-        "element": "Pod32",
-        "capacity": "15",
-        "scenario": "primary",
-        "notes": "writable_contiguous length is wrong. After fill+pop half got 18446744073709551609 expected 7 (head<tail underflows). After partial fill got 11 expected 8 (head>=tail reports total free; not the contiguous run)."
-      },
-      {
-        "container": "ring",
-        "operation": "bulk_wrapped",
-        "element": "Pod32",
-        "capacity": "31",
-        "scenario": "primary",
-        "notes": "writable_contiguous length is wrong. After fill+pop half got 18446744073709551601 expected 15 (head<tail underflows). After partial fill got 23 expected 16 (head>=tail reports total free; not the contiguous run)."
-      },
-      {
-        "container": "ring",
-        "operation": "bulk_wrapped",
-        "element": "Pod32",
-        "capacity": "63",
-        "scenario": "primary",
-        "notes": "writable_contiguous length is wrong. After fill+pop half got 18446744073709551585 expected 31 (head<tail underflows). After partial fill got 47 expected 32 (head>=tail reports total free; not the contiguous run)."
-      },
-      {
-        "container": "ring",
-        "operation": "bulk_wrapped",
-        "element": "Pod32",
-        "capacity": "100",
-        "scenario": "primary",
-        "notes": "writable_contiguous length is wrong. After fill+pop half got 18446744073709551566 expected 50 (head<tail underflows). After partial fill got 75 expected 50 (head>=tail reports total free; not the contiguous run)."
-      },
-      {
-        "container": "ring",
-        "operation": "bulk_wrapped",
-        "element": "Pod64",
-        "capacity": "8",
-        "scenario": "primary",
-        "notes": "writable_contiguous length is wrong. After fill+pop half got 18446744073709551612 expected 4 (head<tail underflows). After partial fill got 6 expected 4 (head>=tail reports total free; not the contiguous run)."
-      },
-      {
-        "container": "ring",
-        "operation": "bulk_wrapped",
-        "element": "Pod64",
-        "capacity": "16",
-        "scenario": "primary",
-        "notes": "writable_contiguous length is wrong. After fill+pop half got 18446744073709551608 expected 8 (head<tail underflows). After partial fill got 12 expected 8 (head>=tail reports total free; not the contiguous run)."
-      },
-      {
-        "container": "ring",
-        "operation": "bulk_wrapped",
-        "element": "Pod64",
-        "capacity": "32",
-        "scenario": "primary",
-        "notes": "writable_contiguous length is wrong. After fill+pop half got 18446744073709551600 expected 16 (head<tail underflows). After partial fill got 24 expected 16 (head>=tail reports total free; not the contiguous run)."
-      },
-      {
-        "container": "ring",
-        "operation": "bulk_wrapped",
-        "element": "Pod64",
-        "capacity": "64",
-        "scenario": "primary",
-        "notes": "writable_contiguous length is wrong. After fill+pop half got 18446744073709551584 expected 32 (head<tail underflows). After partial fill got 48 expected 32 (head>=tail reports total free; not the contiguous run)."
-      },
-      {
-        "container": "ring",
-        "operation": "bulk_wrapped",
-        "element": "Pod64",
-        "capacity": "128",
-        "scenario": "primary",
-        "notes": "writable_contiguous length is wrong. After fill+pop half got 18446744073709551552 expected 64 (head<tail underflows). After partial fill got 96 expected 64 (head>=tail reports total free; not the contiguous run)."
-      },
-      {
-        "container": "ring",
-        "operation": "bulk_wrapped",
-        "element": "Pod64",
-        "capacity": "256",
-        "scenario": "primary",
-        "notes": "writable_contiguous length is wrong. After fill+pop half got 18446744073709551488 expected 128 (head<tail underflows). After partial fill got 192 expected 128 (head>=tail reports total free; not the contiguous run)."
-      },
-      {
-        "container": "ring",
-        "operation": "bulk_wrapped",
-        "element": "Pod64",
-        "capacity": "512",
-        "scenario": "primary",
-        "notes": "writable_contiguous length is wrong. After fill+pop half got 18446744073709551360 expected 256 (head<tail underflows). After partial fill got 384 expected 256 (head>=tail reports total free; not the contiguous run)."
-      },
-      {
-        "container": "ring",
-        "operation": "bulk_wrapped",
-        "element": "Pod64",
-        "capacity": "1024",
-        "scenario": "primary",
-        "notes": "writable_contiguous length is wrong. After fill+pop half got 18446744073709551104 expected 512 (head<tail underflows). After partial fill got 768 expected 512 (head>=tail reports total free; not the contiguous run)."
-      },
-      {
-        "container": "ring",
-        "operation": "bulk_wrapped",
-        "element": "Pod64",
-        "capacity": "15",
-        "scenario": "primary",
-        "notes": "writable_contiguous length is wrong. After fill+pop half got 18446744073709551609 expected 7 (head<tail underflows). After partial fill got 11 expected 8 (head>=tail reports total free; not the contiguous run)."
-      },
-      {
-        "container": "ring",
-        "operation": "bulk_wrapped",
-        "element": "Pod64",
-        "capacity": "31",
-        "scenario": "primary",
-        "notes": "writable_contiguous length is wrong. After fill+pop half got 18446744073709551601 expected 15 (head<tail underflows). After partial fill got 23 expected 16 (head>=tail reports total free; not the contiguous run)."
-      },
-      {
-        "container": "ring",
-        "operation": "bulk_wrapped",
-        "element": "Pod64",
-        "capacity": "63",
-        "scenario": "primary",
-        "notes": "writable_contiguous length is wrong. After fill+pop half got 18446744073709551585 expected 31 (head<tail underflows). After partial fill got 47 expected 32 (head>=tail reports total free; not the contiguous run)."
-      },
-      {
-        "container": "ring",
-        "operation": "bulk_wrapped",
-        "element": "Pod64",
-        "capacity": "100",
-        "scenario": "primary",
-        "notes": "writable_contiguous length is wrong. After fill+pop half got 18446744073709551566 expected 50 (head<tail underflows). After partial fill got 75 expected 50 (head>=tail reports total free; not the contiguous run)."
-      },
-      {
-        "container": "ring",
-        "operation": "pop",
-        "element": "NonTrivial",
-        "capacity": "8",
-        "scenario": "primary",
-        "notes": "Ring::pop_front copies into T* and does not destroy the source (public API leaves move_out false; Queue passes true). Abandoned objects after popping 8: 8. Pop and fill/drain are not timed."
-      },
-      {
-        "container": "ring",
-        "operation": "push_pop_pair",
-        "element": "NonTrivial",
-        "capacity": "8",
-        "scenario": "primary",
-        "notes": "Ring::pop_front copies into T* and does not destroy the source (public API leaves move_out false; Queue passes true). Abandoned objects after popping 8: 8. Pop and fill/drain are not timed."
-      },
-      {
-        "container": "ring",
-        "operation": "fill_then_drain",
-        "element": "NonTrivial",
-        "capacity": "8",
-        "scenario": "primary",
-        "notes": "Ring::pop_front copies into T* and does not destroy the source (public API leaves move_out false; Queue passes true). Abandoned objects after popping 8: 8. Pop and fill/drain are not timed."
-      },
-      {
-        "container": "ring",
-        "operation": "pop",
-        "element": "NonTrivial",
-        "capacity": "16",
-        "scenario": "primary",
-        "notes": "Ring::pop_front copies into T* and does not destroy the source (public API leaves move_out false; Queue passes true). Abandoned objects after popping 16: 16. Pop and fill/drain are not timed."
-      },
-      {
-        "container": "ring",
-        "operation": "push_pop_pair",
-        "element": "NonTrivial",
-        "capacity": "16",
-        "scenario": "primary",
-        "notes": "Ring::pop_front copies into T* and does not destroy the source (public API leaves move_out false; Queue passes true). Abandoned objects after popping 16: 16. Pop and fill/drain are not timed."
-      },
-      {
-        "container": "ring",
-        "operation": "fill_then_drain",
-        "element": "NonTrivial",
-        "capacity": "16",
-        "scenario": "primary",
-        "notes": "Ring::pop_front copies into T* and does not destroy the source (public API leaves move_out false; Queue passes true). Abandoned objects after popping 16: 16. Pop and fill/drain are not timed."
-      },
-      {
-        "container": "ring",
-        "operation": "pop",
-        "element": "NonTrivial",
-        "capacity": "32",
-        "scenario": "primary",
-        "notes": "Ring::pop_front copies into T* and does not destroy the source (public API leaves move_out false; Queue passes true). Abandoned objects after popping 32: 32. Pop and fill/drain are not timed."
-      },
-      {
-        "container": "ring",
-        "operation": "push_pop_pair",
-        "element": "NonTrivial",
-        "capacity": "32",
-        "scenario": "primary",
-        "notes": "Ring::pop_front copies into T* and does not destroy the source (public API leaves move_out false; Queue passes true). Abandoned objects after popping 32: 32. Pop and fill/drain are not timed."
-      },
-      {
-        "container": "ring",
-        "operation": "fill_then_drain",
-        "element": "NonTrivial",
-        "capacity": "32",
-        "scenario": "primary",
-        "notes": "Ring::pop_front copies into T* and does not destroy the source (public API leaves move_out false; Queue passes true). Abandoned objects after popping 32: 32. Pop and fill/drain are not timed."
-      },
-      {
-        "container": "ring",
-        "operation": "pop",
-        "element": "NonTrivial",
-        "capacity": "64",
-        "scenario": "primary",
-        "notes": "Ring::pop_front copies into T* and does not destroy the source (public API leaves move_out false; Queue passes true). Abandoned objects after popping 64: 64. Pop and fill/drain are not timed."
-      },
-      {
-        "container": "ring",
-        "operation": "push_pop_pair",
-        "element": "NonTrivial",
-        "capacity": "64",
-        "scenario": "primary",
-        "notes": "Ring::pop_front copies into T* and does not destroy the source (public API leaves move_out false; Queue passes true). Abandoned objects after popping 64: 64. Pop and fill/drain are not timed."
-      },
-      {
-        "container": "ring",
-        "operation": "fill_then_drain",
-        "element": "NonTrivial",
-        "capacity": "64",
-        "scenario": "primary",
-        "notes": "Ring::pop_front copies into T* and does not destroy the source (public API leaves move_out false; Queue passes true). Abandoned objects after popping 64: 64. Pop and fill/drain are not timed."
-      },
-      {
-        "container": "ring",
-        "operation": "pop",
-        "element": "NonTrivial",
-        "capacity": "128",
-        "scenario": "primary",
-        "notes": "Ring::pop_front copies into T* and does not destroy the source (public API leaves move_out false; Queue passes true). Abandoned objects after popping 128: 128. Pop and fill/drain are not timed."
-      },
-      {
-        "container": "ring",
-        "operation": "push_pop_pair",
-        "element": "NonTrivial",
-        "capacity": "128",
-        "scenario": "primary",
-        "notes": "Ring::pop_front copies into T* and does not destroy the source (public API leaves move_out false; Queue passes true). Abandoned objects after popping 128: 128. Pop and fill/drain are not timed."
-      },
-      {
-        "container": "ring",
-        "operation": "fill_then_drain",
-        "element": "NonTrivial",
-        "capacity": "128",
-        "scenario": "primary",
-        "notes": "Ring::pop_front copies into T* and does not destroy the source (public API leaves move_out false; Queue passes true). Abandoned objects after popping 128: 128. Pop and fill/drain are not timed."
-      },
-      {
-        "container": "ring",
-        "operation": "pop",
-        "element": "NonTrivial",
-        "capacity": "256",
-        "scenario": "primary",
-        "notes": "Ring::pop_front copies into T* and does not destroy the source (public API leaves move_out false; Queue passes true). Abandoned objects after popping 256: 256. Pop and fill/drain are not timed."
-      },
-      {
-        "container": "ring",
-        "operation": "push_pop_pair",
-        "element": "NonTrivial",
-        "capacity": "256",
-        "scenario": "primary",
-        "notes": "Ring::pop_front copies into T* and does not destroy the source (public API leaves move_out false; Queue passes true). Abandoned objects after popping 256: 256. Pop and fill/drain are not timed."
-      },
-      {
-        "container": "ring",
-        "operation": "fill_then_drain",
-        "element": "NonTrivial",
-        "capacity": "256",
-        "scenario": "primary",
-        "notes": "Ring::pop_front copies into T* and does not destroy the source (public API leaves move_out false; Queue passes true). Abandoned objects after popping 256: 256. Pop and fill/drain are not timed."
-      },
-      {
-        "container": "ring",
-        "operation": "pop",
-        "element": "NonTrivial",
-        "capacity": "512",
-        "scenario": "primary",
-        "notes": "Ring::pop_front copies into T* and does not destroy the source (public API leaves move_out false; Queue passes true). Abandoned objects after popping 512: 512. Pop and fill/drain are not timed."
-      },
-      {
-        "container": "ring",
-        "operation": "push_pop_pair",
-        "element": "NonTrivial",
-        "capacity": "512",
-        "scenario": "primary",
-        "notes": "Ring::pop_front copies into T* and does not destroy the source (public API leaves move_out false; Queue passes true). Abandoned objects after popping 512: 512. Pop and fill/drain are not timed."
-      },
-      {
-        "container": "ring",
-        "operation": "fill_then_drain",
-        "element": "NonTrivial",
-        "capacity": "512",
-        "scenario": "primary",
-        "notes": "Ring::pop_front copies into T* and does not destroy the source (public API leaves move_out false; Queue passes true). Abandoned objects after popping 512: 512. Pop and fill/drain are not timed."
-      },
-      {
-        "container": "ring",
-        "operation": "pop",
-        "element": "NonTrivial",
-        "capacity": "1024",
-        "scenario": "primary",
-        "notes": "Ring::pop_front copies into T* and does not destroy the source (public API leaves move_out false; Queue passes true). Abandoned objects after popping 1024: 1024. Pop and fill/drain are not timed."
-      },
-      {
-        "container": "ring",
-        "operation": "push_pop_pair",
-        "element": "NonTrivial",
-        "capacity": "1024",
-        "scenario": "primary",
-        "notes": "Ring::pop_front copies into T* and does not destroy the source (public API leaves move_out false; Queue passes true). Abandoned objects after popping 1024: 1024. Pop and fill/drain are not timed."
-      },
-      {
-        "container": "ring",
-        "operation": "fill_then_drain",
-        "element": "NonTrivial",
-        "capacity": "1024",
-        "scenario": "primary",
-        "notes": "Ring::pop_front copies into T* and does not destroy the source (public API leaves move_out false; Queue passes true). Abandoned objects after popping 1024: 1024. Pop and fill/drain are not timed."
-      },
-      {
-        "container": "ring",
-        "operation": "pop",
-        "element": "NonTrivial",
-        "capacity": "15",
-        "scenario": "primary",
-        "notes": "Ring::pop_front copies into T* and does not destroy the source (public API leaves move_out false; Queue passes true). Abandoned objects after popping 15: 15. Pop and fill/drain are not timed."
-      },
-      {
-        "container": "ring",
-        "operation": "push_pop_pair",
-        "element": "NonTrivial",
-        "capacity": "15",
-        "scenario": "primary",
-        "notes": "Ring::pop_front copies into T* and does not destroy the source (public API leaves move_out false; Queue passes true). Abandoned objects after popping 15: 15. Pop and fill/drain are not timed."
-      },
-      {
-        "container": "ring",
-        "operation": "fill_then_drain",
-        "element": "NonTrivial",
-        "capacity": "15",
-        "scenario": "primary",
-        "notes": "Ring::pop_front copies into T* and does not destroy the source (public API leaves move_out false; Queue passes true). Abandoned objects after popping 15: 15. Pop and fill/drain are not timed."
-      },
-      {
-        "container": "ring",
-        "operation": "pop",
-        "element": "NonTrivial",
-        "capacity": "31",
-        "scenario": "primary",
-        "notes": "Ring::pop_front copies into T* and does not destroy the source (public API leaves move_out false; Queue passes true). Abandoned objects after popping 31: 31. Pop and fill/drain are not timed."
-      },
-      {
-        "container": "ring",
-        "operation": "push_pop_pair",
-        "element": "NonTrivial",
-        "capacity": "31",
-        "scenario": "primary",
-        "notes": "Ring::pop_front copies into T* and does not destroy the source (public API leaves move_out false; Queue passes true). Abandoned objects after popping 31: 31. Pop and fill/drain are not timed."
-      },
-      {
-        "container": "ring",
-        "operation": "fill_then_drain",
-        "element": "NonTrivial",
-        "capacity": "31",
-        "scenario": "primary",
-        "notes": "Ring::pop_front copies into T* and does not destroy the source (public API leaves move_out false; Queue passes true). Abandoned objects after popping 31: 31. Pop and fill/drain are not timed."
-      },
-      {
-        "container": "ring",
-        "operation": "pop",
-        "element": "NonTrivial",
-        "capacity": "63",
-        "scenario": "primary",
-        "notes": "Ring::pop_front copies into T* and does not destroy the source (public API leaves move_out false; Queue passes true). Abandoned objects after popping 63: 63. Pop and fill/drain are not timed."
-      },
-      {
-        "container": "ring",
-        "operation": "push_pop_pair",
-        "element": "NonTrivial",
-        "capacity": "63",
-        "scenario": "primary",
-        "notes": "Ring::pop_front copies into T* and does not destroy the source (public API leaves move_out false; Queue passes true). Abandoned objects after popping 63: 63. Pop and fill/drain are not timed."
-      },
-      {
-        "container": "ring",
-        "operation": "fill_then_drain",
-        "element": "NonTrivial",
-        "capacity": "63",
-        "scenario": "primary",
-        "notes": "Ring::pop_front copies into T* and does not destroy the source (public API leaves move_out false; Queue passes true). Abandoned objects after popping 63: 63. Pop and fill/drain are not timed."
-      },
-      {
-        "container": "ring",
-        "operation": "pop",
-        "element": "NonTrivial",
-        "capacity": "100",
-        "scenario": "primary",
-        "notes": "Ring::pop_front copies into T* and does not destroy the source (public API leaves move_out false; Queue passes true). Abandoned objects after popping 100: 100. Pop and fill/drain are not timed."
-      },
-      {
-        "container": "ring",
-        "operation": "push_pop_pair",
-        "element": "NonTrivial",
-        "capacity": "100",
-        "scenario": "primary",
-        "notes": "Ring::pop_front copies into T* and does not destroy the source (public API leaves move_out false; Queue passes true). Abandoned objects after popping 100: 100. Pop and fill/drain are not timed."
-      },
-      {
-        "container": "ring",
-        "operation": "fill_then_drain",
-        "element": "NonTrivial",
-        "capacity": "100",
-        "scenario": "primary",
-        "notes": "Ring::pop_front copies into T* and does not destroy the source (public API leaves move_out false; Queue passes true). Abandoned objects after popping 100: 100. Pop and fill/drain are not timed."
-      },
-      {
-        "container": "ring",
-        "operation": "bulk_wrapped",
-        "element": "uint32_t",
-        "capacity": "8",
-        "scenario": "constant_cap",
-        "notes": "writable_contiguous length is wrong. After fill+pop half got 18446744073709551612 expected 4 (head<tail underflows). After partial fill got 6 expected 4 (head>=tail reports total free; not the contiguous run)."
-      },
-      {
-        "container": "ring",
-        "operation": "bulk_wrapped",
-        "element": "uint32_t",
-        "capacity": "16",
-        "scenario": "constant_cap",
-        "notes": "writable_contiguous length is wrong. After fill+pop half got 18446744073709551608 expected 8 (head<tail underflows). After partial fill got 12 expected 8 (head>=tail reports total free; not the contiguous run)."
-      },
-      {
-        "container": "ring",
-        "operation": "bulk_wrapped",
-        "element": "uint32_t",
-        "capacity": "32",
-        "scenario": "constant_cap",
-        "notes": "writable_contiguous length is wrong. After fill+pop half got 18446744073709551600 expected 16 (head<tail underflows). After partial fill got 24 expected 16 (head>=tail reports total free; not the contiguous run)."
-      },
-      {
-        "container": "ring",
-        "operation": "bulk_wrapped",
-        "element": "uint32_t",
-        "capacity": "64",
-        "scenario": "constant_cap",
-        "notes": "writable_contiguous length is wrong. After fill+pop half got 18446744073709551584 expected 32 (head<tail underflows). After partial fill got 48 expected 32 (head>=tail reports total free; not the contiguous run)."
-      },
-      {
-        "container": "ring",
-        "operation": "bulk_wrapped",
-        "element": "uint32_t",
-        "capacity": "128",
-        "scenario": "constant_cap",
-        "notes": "writable_contiguous length is wrong. After fill+pop half got 18446744073709551552 expected 64 (head<tail underflows). After partial fill got 96 expected 64 (head>=tail reports total free; not the contiguous run)."
-      },
-      {
-        "container": "ring",
-        "operation": "bulk_wrapped",
-        "element": "uint32_t",
-        "capacity": "256",
-        "scenario": "constant_cap",
-        "notes": "writable_contiguous length is wrong. After fill+pop half got 18446744073709551488 expected 128 (head<tail underflows). After partial fill got 192 expected 128 (head>=tail reports total free; not the contiguous run)."
-      },
-      {
-        "container": "ring",
-        "operation": "bulk_wrapped",
-        "element": "uint32_t",
-        "capacity": "512",
-        "scenario": "constant_cap",
-        "notes": "writable_contiguous length is wrong. After fill+pop half got 18446744073709551360 expected 256 (head<tail underflows). After partial fill got 384 expected 256 (head>=tail reports total free; not the contiguous run)."
-      },
-      {
-        "container": "ring",
-        "operation": "bulk_wrapped",
-        "element": "uint32_t",
-        "capacity": "1024",
-        "scenario": "constant_cap",
-        "notes": "writable_contiguous length is wrong. After fill+pop half got 18446744073709551104 expected 512 (head<tail underflows). After partial fill got 768 expected 512 (head>=tail reports total free; not the contiguous run)."
-      },
-      {
-        "container": "ring",
-        "operation": "bulk_wrapped",
-        "element": "uint32_t",
-        "capacity": "15",
-        "scenario": "constant_cap",
-        "notes": "writable_contiguous length is wrong. After fill+pop half got 18446744073709551609 expected 7 (head<tail underflows). After partial fill got 11 expected 8 (head>=tail reports total free; not the contiguous run)."
-      },
-      {
-        "container": "ring",
-        "operation": "bulk_wrapped",
-        "element": "uint32_t",
-        "capacity": "31",
-        "scenario": "constant_cap",
-        "notes": "writable_contiguous length is wrong. After fill+pop half got 18446744073709551601 expected 15 (head<tail underflows). After partial fill got 23 expected 16 (head>=tail reports total free; not the contiguous run)."
-      },
-      {
-        "container": "ring",
-        "operation": "bulk_wrapped",
-        "element": "uint32_t",
-        "capacity": "63",
-        "scenario": "constant_cap",
-        "notes": "writable_contiguous length is wrong. After fill+pop half got 18446744073709551585 expected 31 (head<tail underflows). After partial fill got 47 expected 32 (head>=tail reports total free; not the contiguous run)."
-      },
-      {
-        "container": "ring",
-        "operation": "bulk_wrapped",
-        "element": "uint32_t",
-        "capacity": "100",
-        "scenario": "constant_cap",
-        "notes": "writable_contiguous length is wrong. After fill+pop half got 18446744073709551566 expected 50 (head<tail underflows). After partial fill got 75 expected 50 (head>=tail reports total free; not the contiguous run)."
-      },
-      {
-        "container": "ring",
-        "operation": "bulk_wrapped",
-        "element": "Pod32",
-        "capacity": "8",
-        "scenario": "constant_cap",
-        "notes": "writable_contiguous length is wrong. After fill+pop half got 18446744073709551612 expected 4 (head<tail underflows). After partial fill got 6 expected 4 (head>=tail reports total free; not the contiguous run)."
-      },
-      {
-        "container": "ring",
-        "operation": "bulk_wrapped",
-        "element": "Pod32",
-        "capacity": "16",
-        "scenario": "constant_cap",
-        "notes": "writable_contiguous length is wrong. After fill+pop half got 18446744073709551608 expected 8 (head<tail underflows). After partial fill got 12 expected 8 (head>=tail reports total free; not the contiguous run)."
-      },
-      {
-        "container": "ring",
-        "operation": "bulk_wrapped",
-        "element": "Pod32",
-        "capacity": "32",
-        "scenario": "constant_cap",
-        "notes": "writable_contiguous length is wrong. After fill+pop half got 18446744073709551600 expected 16 (head<tail underflows). After partial fill got 24 expected 16 (head>=tail reports total free; not the contiguous run)."
-      },
-      {
-        "container": "ring",
-        "operation": "bulk_wrapped",
-        "element": "Pod32",
-        "capacity": "64",
-        "scenario": "constant_cap",
-        "notes": "writable_contiguous length is wrong. After fill+pop half got 18446744073709551584 expected 32 (head<tail underflows). After partial fill got 48 expected 32 (head>=tail reports total free; not the contiguous run)."
-      },
-      {
-        "container": "ring",
-        "operation": "bulk_wrapped",
-        "element": "Pod32",
-        "capacity": "128",
-        "scenario": "constant_cap",
-        "notes": "writable_contiguous length is wrong. After fill+pop half got 18446744073709551552 expected 64 (head<tail underflows). After partial fill got 96 expected 64 (head>=tail reports total free; not the contiguous run)."
-      },
-      {
-        "container": "ring",
-        "operation": "bulk_wrapped",
-        "element": "Pod32",
-        "capacity": "256",
-        "scenario": "constant_cap",
-        "notes": "writable_contiguous length is wrong. After fill+pop half got 18446744073709551488 expected 128 (head<tail underflows). After partial fill got 192 expected 128 (head>=tail reports total free; not the contiguous run)."
-      },
-      {
-        "container": "ring",
-        "operation": "bulk_wrapped",
-        "element": "Pod32",
-        "capacity": "512",
-        "scenario": "constant_cap",
-        "notes": "writable_contiguous length is wrong. After fill+pop half got 18446744073709551360 expected 256 (head<tail underflows). After partial fill got 384 expected 256 (head>=tail reports total free; not the contiguous run)."
-      },
-      {
-        "container": "ring",
-        "operation": "bulk_wrapped",
-        "element": "Pod32",
-        "capacity": "1024",
-        "scenario": "constant_cap",
-        "notes": "writable_contiguous length is wrong. After fill+pop half got 18446744073709551104 expected 512 (head<tail underflows). After partial fill got 768 expected 512 (head>=tail reports total free; not the contiguous run)."
-      },
-      {
-        "container": "ring",
-        "operation": "bulk_wrapped",
-        "element": "Pod32",
-        "capacity": "15",
-        "scenario": "constant_cap",
-        "notes": "writable_contiguous length is wrong. After fill+pop half got 18446744073709551609 expected 7 (head<tail underflows). After partial fill got 11 expected 8 (head>=tail reports total free; not the contiguous run)."
-      },
-      {
-        "container": "ring",
-        "operation": "bulk_wrapped",
-        "element": "Pod32",
-        "capacity": "31",
-        "scenario": "constant_cap",
-        "notes": "writable_contiguous length is wrong. After fill+pop half got 18446744073709551601 expected 15 (head<tail underflows). After partial fill got 23 expected 16 (head>=tail reports total free; not the contiguous run)."
-      },
-      {
-        "container": "ring",
-        "operation": "bulk_wrapped",
-        "element": "Pod32",
-        "capacity": "63",
-        "scenario": "constant_cap",
-        "notes": "writable_contiguous length is wrong. After fill+pop half got 18446744073709551585 expected 31 (head<tail underflows). After partial fill got 47 expected 32 (head>=tail reports total free; not the contiguous run)."
-      },
-      {
-        "container": "ring",
-        "operation": "bulk_wrapped",
-        "element": "Pod32",
-        "capacity": "100",
-        "scenario": "constant_cap",
-        "notes": "writable_contiguous length is wrong. After fill+pop half got 18446744073709551566 expected 50 (head<tail underflows). After partial fill got 75 expected 50 (head>=tail reports total free; not the contiguous run)."
-      },
-      {
-        "container": "hashmap",
-        "operation": "get_lifetime",
-        "element": "NonTrivial",
-        "capacity": "4",
-        "scenario": "primary",
-        "notes": "get extra constructions=1 (0 would be a real assign). update constructions during put=2 (1 would be the temporary only). copy_assign is placement-new copy_construct and skips the old destructor."
-      },
-      {
-        "container": "hashmap",
-        "operation": "update_lifetime",
-        "element": "NonTrivial",
-        "capacity": "4",
-        "scenario": "primary",
-        "notes": "get extra constructions=1 (0 would be a real assign). update constructions during put=2 (1 would be the temporary only). copy_assign is placement-new copy_construct and skips the old destructor."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_miss",
-        "element": "uint8_t",
-        "capacity": "8",
-        "scenario": "primary",
-        "notes": "MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_miss",
-        "element": "uint8_t",
-        "capacity": "16",
-        "scenario": "primary",
-        "notes": "MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_miss",
-        "element": "uint8_t",
-        "capacity": "32",
-        "scenario": "primary",
-        "notes": "MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_miss",
-        "element": "uint8_t",
-        "capacity": "64",
-        "scenario": "primary",
-        "notes": "MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_miss",
-        "element": "uint8_t",
-        "capacity": "128",
-        "scenario": "primary",
-        "notes": "MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_miss",
-        "element": "uint8_t",
-        "capacity": "256",
-        "scenario": "primary",
-        "notes": "MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_miss",
-        "element": "uint8_t",
-        "capacity": "512",
-        "scenario": "primary",
-        "notes": "MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_miss",
-        "element": "uint8_t",
-        "capacity": "1024",
-        "scenario": "primary",
-        "notes": "MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_miss",
-        "element": "uint8_t",
-        "capacity": "15",
-        "scenario": "primary",
-        "notes": "MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_miss",
-        "element": "uint8_t",
-        "capacity": "31",
-        "scenario": "primary",
-        "notes": "MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_miss",
-        "element": "uint8_t",
-        "capacity": "63",
-        "scenario": "primary",
-        "notes": "MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_miss",
-        "element": "uint8_t",
-        "capacity": "100",
-        "scenario": "primary",
-        "notes": "MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_miss",
-        "element": "uint32_t",
-        "capacity": "8",
-        "scenario": "primary",
-        "notes": "MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_miss",
-        "element": "uint32_t",
-        "capacity": "16",
-        "scenario": "primary",
-        "notes": "MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_miss",
-        "element": "uint32_t",
-        "capacity": "32",
-        "scenario": "primary",
-        "notes": "MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_miss",
-        "element": "uint32_t",
-        "capacity": "64",
-        "scenario": "primary",
-        "notes": "MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_miss",
-        "element": "uint32_t",
-        "capacity": "128",
-        "scenario": "primary",
-        "notes": "MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_miss",
-        "element": "uint32_t",
-        "capacity": "256",
-        "scenario": "primary",
-        "notes": "MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_miss",
-        "element": "uint32_t",
-        "capacity": "512",
-        "scenario": "primary",
-        "notes": "MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_miss",
-        "element": "uint32_t",
-        "capacity": "1024",
-        "scenario": "primary",
-        "notes": "MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_miss",
-        "element": "uint32_t",
-        "capacity": "15",
-        "scenario": "primary",
-        "notes": "MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_miss",
-        "element": "uint32_t",
-        "capacity": "31",
-        "scenario": "primary",
-        "notes": "MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_miss",
-        "element": "uint32_t",
-        "capacity": "63",
-        "scenario": "primary",
-        "notes": "MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_miss",
-        "element": "uint32_t",
-        "capacity": "100",
-        "scenario": "primary",
-        "notes": "MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_miss",
-        "element": "uint64_t",
-        "capacity": "8",
-        "scenario": "primary",
-        "notes": "MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_miss",
-        "element": "uint64_t",
-        "capacity": "16",
-        "scenario": "primary",
-        "notes": "MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_miss",
-        "element": "uint64_t",
-        "capacity": "32",
-        "scenario": "primary",
-        "notes": "MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_miss",
-        "element": "uint64_t",
-        "capacity": "64",
-        "scenario": "primary",
-        "notes": "MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_miss",
-        "element": "uint64_t",
-        "capacity": "128",
-        "scenario": "primary",
-        "notes": "MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_miss",
-        "element": "uint64_t",
-        "capacity": "256",
-        "scenario": "primary",
-        "notes": "MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_miss",
-        "element": "uint64_t",
-        "capacity": "512",
-        "scenario": "primary",
-        "notes": "MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_miss",
-        "element": "uint64_t",
-        "capacity": "1024",
-        "scenario": "primary",
-        "notes": "MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_miss",
-        "element": "uint64_t",
-        "capacity": "15",
-        "scenario": "primary",
-        "notes": "MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_miss",
-        "element": "uint64_t",
-        "capacity": "31",
-        "scenario": "primary",
-        "notes": "MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_miss",
-        "element": "uint64_t",
-        "capacity": "63",
-        "scenario": "primary",
-        "notes": "MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_miss",
-        "element": "uint64_t",
-        "capacity": "100",
-        "scenario": "primary",
-        "notes": "MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_miss",
-        "element": "Pod16",
-        "capacity": "8",
-        "scenario": "primary",
-        "notes": "MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_miss",
-        "element": "Pod16",
-        "capacity": "16",
-        "scenario": "primary",
-        "notes": "MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_miss",
-        "element": "Pod16",
-        "capacity": "32",
-        "scenario": "primary",
-        "notes": "MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_miss",
-        "element": "Pod16",
-        "capacity": "64",
-        "scenario": "primary",
-        "notes": "MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_miss",
-        "element": "Pod16",
-        "capacity": "128",
-        "scenario": "primary",
-        "notes": "MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_miss",
-        "element": "Pod16",
-        "capacity": "256",
-        "scenario": "primary",
-        "notes": "MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_miss",
-        "element": "Pod16",
-        "capacity": "512",
-        "scenario": "primary",
-        "notes": "MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_miss",
-        "element": "Pod16",
-        "capacity": "1024",
-        "scenario": "primary",
-        "notes": "MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_miss",
-        "element": "Pod16",
-        "capacity": "15",
-        "scenario": "primary",
-        "notes": "MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_miss",
-        "element": "Pod16",
-        "capacity": "31",
-        "scenario": "primary",
-        "notes": "MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_miss",
-        "element": "Pod16",
-        "capacity": "63",
-        "scenario": "primary",
-        "notes": "MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_miss",
-        "element": "Pod16",
-        "capacity": "100",
-        "scenario": "primary",
-        "notes": "MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_miss",
-        "element": "Pod32",
-        "capacity": "8",
-        "scenario": "primary",
-        "notes": "MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_miss",
-        "element": "Pod32",
-        "capacity": "16",
-        "scenario": "primary",
-        "notes": "MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_miss",
-        "element": "Pod32",
-        "capacity": "32",
-        "scenario": "primary",
-        "notes": "MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_miss",
-        "element": "Pod32",
-        "capacity": "64",
-        "scenario": "primary",
-        "notes": "MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_miss",
-        "element": "Pod32",
-        "capacity": "128",
-        "scenario": "primary",
-        "notes": "MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_miss",
-        "element": "Pod32",
-        "capacity": "256",
-        "scenario": "primary",
-        "notes": "MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_miss",
-        "element": "Pod32",
-        "capacity": "512",
-        "scenario": "primary",
-        "notes": "MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_miss",
-        "element": "Pod32",
-        "capacity": "1024",
-        "scenario": "primary",
-        "notes": "MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_miss",
-        "element": "Pod32",
-        "capacity": "15",
-        "scenario": "primary",
-        "notes": "MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_miss",
-        "element": "Pod32",
-        "capacity": "31",
-        "scenario": "primary",
-        "notes": "MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_miss",
-        "element": "Pod32",
-        "capacity": "63",
-        "scenario": "primary",
-        "notes": "MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_miss",
-        "element": "Pod32",
-        "capacity": "100",
-        "scenario": "primary",
-        "notes": "MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_miss",
-        "element": "Pod64",
-        "capacity": "8",
-        "scenario": "primary",
-        "notes": "MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_miss",
-        "element": "Pod64",
-        "capacity": "16",
-        "scenario": "primary",
-        "notes": "MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_miss",
-        "element": "Pod64",
-        "capacity": "32",
-        "scenario": "primary",
-        "notes": "MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_miss",
-        "element": "Pod64",
-        "capacity": "64",
-        "scenario": "primary",
-        "notes": "MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_miss",
-        "element": "Pod64",
-        "capacity": "128",
-        "scenario": "primary",
-        "notes": "MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_miss",
-        "element": "Pod64",
-        "capacity": "256",
-        "scenario": "primary",
-        "notes": "MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_miss",
-        "element": "Pod64",
-        "capacity": "512",
-        "scenario": "primary",
-        "notes": "MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_miss",
-        "element": "Pod64",
-        "capacity": "1024",
-        "scenario": "primary",
-        "notes": "MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_miss",
-        "element": "Pod64",
-        "capacity": "15",
-        "scenario": "primary",
-        "notes": "MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_miss",
-        "element": "Pod64",
-        "capacity": "31",
-        "scenario": "primary",
-        "notes": "MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_miss",
-        "element": "Pod64",
-        "capacity": "63",
-        "scenario": "primary",
-        "notes": "MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_miss",
-        "element": "Pod64",
-        "capacity": "100",
-        "scenario": "primary",
-        "notes": "MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_miss",
-        "element": "NonTrivial",
-        "capacity": "8",
-        "scenario": "primary",
-        "notes": "MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_copy",
-        "element": "NonTrivial",
-        "capacity": "8",
-        "scenario": "primary",
-        "notes": "NonTrivial get() placement-news into a live object. Not timed. See get_lifetime."
-      },
-      {
-        "container": "hashmap",
-        "operation": "update",
-        "element": "NonTrivial",
-        "capacity": "8",
-        "scenario": "primary",
-        "notes": "NonTrivial update placement-news over the live mapped value. Not timed. See update_lifetime."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_miss",
-        "element": "NonTrivial",
-        "capacity": "16",
-        "scenario": "primary",
-        "notes": "MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_copy",
-        "element": "NonTrivial",
-        "capacity": "16",
-        "scenario": "primary",
-        "notes": "NonTrivial get() placement-news into a live object. Not timed. See get_lifetime."
-      },
-      {
-        "container": "hashmap",
-        "operation": "update",
-        "element": "NonTrivial",
-        "capacity": "16",
-        "scenario": "primary",
-        "notes": "NonTrivial update placement-news over the live mapped value. Not timed. See update_lifetime."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_miss",
-        "element": "NonTrivial",
-        "capacity": "32",
-        "scenario": "primary",
-        "notes": "MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_copy",
-        "element": "NonTrivial",
-        "capacity": "32",
-        "scenario": "primary",
-        "notes": "NonTrivial get() placement-news into a live object. Not timed. See get_lifetime."
-      },
-      {
-        "container": "hashmap",
-        "operation": "update",
-        "element": "NonTrivial",
-        "capacity": "32",
-        "scenario": "primary",
-        "notes": "NonTrivial update placement-news over the live mapped value. Not timed. See update_lifetime."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_miss",
-        "element": "NonTrivial",
-        "capacity": "64",
-        "scenario": "primary",
-        "notes": "MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_copy",
-        "element": "NonTrivial",
-        "capacity": "64",
-        "scenario": "primary",
-        "notes": "NonTrivial get() placement-news into a live object. Not timed. See get_lifetime."
-      },
-      {
-        "container": "hashmap",
-        "operation": "update",
-        "element": "NonTrivial",
-        "capacity": "64",
-        "scenario": "primary",
-        "notes": "NonTrivial update placement-news over the live mapped value. Not timed. See update_lifetime."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_miss",
-        "element": "NonTrivial",
-        "capacity": "128",
-        "scenario": "primary",
-        "notes": "MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_copy",
-        "element": "NonTrivial",
-        "capacity": "128",
-        "scenario": "primary",
-        "notes": "NonTrivial get() placement-news into a live object. Not timed. See get_lifetime."
-      },
-      {
-        "container": "hashmap",
-        "operation": "update",
-        "element": "NonTrivial",
-        "capacity": "128",
-        "scenario": "primary",
-        "notes": "NonTrivial update placement-news over the live mapped value. Not timed. See update_lifetime."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_miss",
-        "element": "NonTrivial",
-        "capacity": "256",
-        "scenario": "primary",
-        "notes": "MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_copy",
-        "element": "NonTrivial",
-        "capacity": "256",
-        "scenario": "primary",
-        "notes": "NonTrivial get() placement-news into a live object. Not timed. See get_lifetime."
-      },
-      {
-        "container": "hashmap",
-        "operation": "update",
-        "element": "NonTrivial",
-        "capacity": "256",
-        "scenario": "primary",
-        "notes": "NonTrivial update placement-news over the live mapped value. Not timed. See update_lifetime."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_miss",
-        "element": "NonTrivial",
-        "capacity": "512",
-        "scenario": "primary",
-        "notes": "MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_copy",
-        "element": "NonTrivial",
-        "capacity": "512",
-        "scenario": "primary",
-        "notes": "NonTrivial get() placement-news into a live object. Not timed. See get_lifetime."
-      },
-      {
-        "container": "hashmap",
-        "operation": "update",
-        "element": "NonTrivial",
-        "capacity": "512",
-        "scenario": "primary",
-        "notes": "NonTrivial update placement-news over the live mapped value. Not timed. See update_lifetime."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_miss",
-        "element": "NonTrivial",
-        "capacity": "1024",
-        "scenario": "primary",
-        "notes": "MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_copy",
-        "element": "NonTrivial",
-        "capacity": "1024",
-        "scenario": "primary",
-        "notes": "NonTrivial get() placement-news into a live object. Not timed. See get_lifetime."
-      },
-      {
-        "container": "hashmap",
-        "operation": "update",
-        "element": "NonTrivial",
-        "capacity": "1024",
-        "scenario": "primary",
-        "notes": "NonTrivial update placement-news over the live mapped value. Not timed. See update_lifetime."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_miss",
-        "element": "NonTrivial",
-        "capacity": "15",
-        "scenario": "primary",
-        "notes": "MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_copy",
-        "element": "NonTrivial",
-        "capacity": "15",
-        "scenario": "primary",
-        "notes": "NonTrivial get() placement-news into a live object. Not timed. See get_lifetime."
-      },
-      {
-        "container": "hashmap",
-        "operation": "update",
-        "element": "NonTrivial",
-        "capacity": "15",
-        "scenario": "primary",
-        "notes": "NonTrivial update placement-news over the live mapped value. Not timed. See update_lifetime."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_miss",
-        "element": "NonTrivial",
-        "capacity": "31",
-        "scenario": "primary",
-        "notes": "MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_copy",
-        "element": "NonTrivial",
-        "capacity": "31",
-        "scenario": "primary",
-        "notes": "NonTrivial get() placement-news into a live object. Not timed. See get_lifetime."
-      },
-      {
-        "container": "hashmap",
-        "operation": "update",
-        "element": "NonTrivial",
-        "capacity": "31",
-        "scenario": "primary",
-        "notes": "NonTrivial update placement-news over the live mapped value. Not timed. See update_lifetime."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_miss",
-        "element": "NonTrivial",
-        "capacity": "63",
-        "scenario": "primary",
-        "notes": "MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_copy",
-        "element": "NonTrivial",
-        "capacity": "63",
-        "scenario": "primary",
-        "notes": "NonTrivial get() placement-news into a live object. Not timed. See get_lifetime."
-      },
-      {
-        "container": "hashmap",
-        "operation": "update",
-        "element": "NonTrivial",
-        "capacity": "63",
-        "scenario": "primary",
-        "notes": "NonTrivial update placement-news over the live mapped value. Not timed. See update_lifetime."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_miss",
-        "element": "NonTrivial",
-        "capacity": "100",
-        "scenario": "primary",
-        "notes": "MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_copy",
-        "element": "NonTrivial",
-        "capacity": "100",
-        "scenario": "primary",
-        "notes": "NonTrivial get() placement-news into a live object. Not timed. See get_lifetime."
-      },
-      {
-        "container": "hashmap",
-        "operation": "update",
-        "element": "NonTrivial",
-        "capacity": "100",
-        "scenario": "primary",
-        "notes": "NonTrivial update placement-news over the live mapped value. Not timed. See update_lifetime."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_miss",
-        "element": "uint32_t",
-        "capacity": "8",
-        "scenario": "constant_cap",
-        "notes": "MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_miss",
-        "element": "uint32_t",
-        "capacity": "16",
-        "scenario": "constant_cap",
-        "notes": "MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_miss",
-        "element": "uint32_t",
-        "capacity": "32",
-        "scenario": "constant_cap",
-        "notes": "MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_miss",
-        "element": "uint32_t",
-        "capacity": "64",
-        "scenario": "constant_cap",
-        "notes": "MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_miss",
-        "element": "uint32_t",
-        "capacity": "128",
-        "scenario": "constant_cap",
-        "notes": "MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_miss",
-        "element": "uint32_t",
-        "capacity": "256",
-        "scenario": "constant_cap",
-        "notes": "MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_miss",
-        "element": "uint32_t",
-        "capacity": "512",
-        "scenario": "constant_cap",
-        "notes": "MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_miss",
-        "element": "uint32_t",
-        "capacity": "1024",
-        "scenario": "constant_cap",
-        "notes": "MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_miss",
-        "element": "uint32_t",
-        "capacity": "15",
-        "scenario": "constant_cap",
-        "notes": "MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_miss",
-        "element": "uint32_t",
-        "capacity": "31",
-        "scenario": "constant_cap",
-        "notes": "MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_miss",
-        "element": "uint32_t",
-        "capacity": "63",
-        "scenario": "constant_cap",
-        "notes": "MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_miss",
-        "element": "uint32_t",
-        "capacity": "100",
-        "scenario": "constant_cap",
-        "notes": "MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_miss",
-        "element": "Pod32",
-        "capacity": "8",
-        "scenario": "constant_cap",
-        "notes": "MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_miss",
-        "element": "Pod32",
-        "capacity": "16",
-        "scenario": "constant_cap",
-        "notes": "MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_miss",
-        "element": "Pod32",
-        "capacity": "32",
-        "scenario": "constant_cap",
-        "notes": "MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_miss",
-        "element": "Pod32",
-        "capacity": "64",
-        "scenario": "constant_cap",
-        "notes": "MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_miss",
-        "element": "Pod32",
-        "capacity": "128",
-        "scenario": "constant_cap",
-        "notes": "MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_miss",
-        "element": "Pod32",
-        "capacity": "256",
-        "scenario": "constant_cap",
-        "notes": "MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_miss",
-        "element": "Pod32",
-        "capacity": "512",
-        "scenario": "constant_cap",
-        "notes": "MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_miss",
-        "element": "Pod32",
-        "capacity": "1024",
-        "scenario": "constant_cap",
-        "notes": "MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_miss",
-        "element": "Pod32",
-        "capacity": "15",
-        "scenario": "constant_cap",
-        "notes": "MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_miss",
-        "element": "Pod32",
-        "capacity": "31",
-        "scenario": "constant_cap",
-        "notes": "MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_miss",
-        "element": "Pod32",
-        "capacity": "63",
-        "scenario": "constant_cap",
-        "notes": "MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_miss",
-        "element": "Pod32",
-        "capacity": "100",
-        "scenario": "constant_cap",
-        "notes": "MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_miss",
-        "element": "uint32_t",
-        "capacity": "16",
-        "scenario": "collision",
-        "notes": "MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_miss",
-        "element": "uint32_t",
-        "capacity": "31",
-        "scenario": "collision",
-        "notes": "MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_miss",
-        "element": "uint32_t",
-        "capacity": "64",
-        "scenario": "collision",
-        "notes": "MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_miss",
-        "element": "uint32_t",
-        "capacity": "100",
-        "scenario": "collision",
-        "notes": "MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_miss",
-        "element": "uint32_t",
-        "capacity": "256",
-        "scenario": "collision",
-        "notes": "MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_miss",
-        "element": "uint32_t",
-        "capacity": "1024",
-        "scenario": "collision",
-        "notes": "MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_miss",
-        "element": "Pod32",
-        "capacity": "16",
-        "scenario": "collision",
-        "notes": "MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_miss",
-        "element": "Pod32",
-        "capacity": "31",
-        "scenario": "collision",
-        "notes": "MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_miss",
-        "element": "Pod32",
-        "capacity": "64",
-        "scenario": "collision",
-        "notes": "MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_miss",
-        "element": "Pod32",
-        "capacity": "100",
-        "scenario": "collision",
-        "notes": "MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_miss",
-        "element": "Pod32",
-        "capacity": "256",
-        "scenario": "collision",
-        "notes": "MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed."
-      },
-      {
-        "container": "hashmap",
-        "operation": "lookup_miss",
-        "element": "Pod32",
-        "capacity": "1024",
-        "scenario": "collision",
-        "notes": "MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed."
-      }
-    ]
+    "failures": []
   },
   "scenarios": {
     "collision": {
-      "workloads": 61,
-      "geomean": 0.1995878673343154
+      "workloads": 72,
+      "geomean": 0.21260326645880254
     },
     "constant_cap": {
-      "workloads": 665,
-      "geomean": 0.6482547936098505
+      "workloads": 664,
+      "geomean": 0.6452555028574862
     },
     "external": {
       "workloads": 60,
-      "geomean": 1.452219817277931
+      "geomean": 1.4122160058360287
     },
     "failure": {
       "workloads": 768,
-      "geomean": 1.8512255817219339
+      "geomean": 1.8165425483764184
     },
     "load": {
-      "workloads": 118,
-      "geomean": 0.25000428750425396
+      "workloads": 110,
+      "geomean": 0.26473349784959
     },
     "occupancy": {
       "workloads": 216,
-      "geomean": 0.8296026529400791
+      "geomean": 0.8228761518873239
     }
   },
-  "asan_note": "The separate -O1 ASan/UBSan check printed no AddressSanitizer or UBSan diagnostic. It still exits 1 because the known MemKit defects are fail rows. The lifetime probe is not executed under the sanitizer; the construction counts come from the unsanitized run.",
+  "asan_note": "The separate -O1 ASan/UBSan check printed no AddressSanitizer or UBSan diagnostic. The process exit code is 0. The lifetime probe runs in this build.",
   "by_opt": [
     {
       "opt": "O2",
       "lto": "0",
-      "platform_speedup": 0.6814783837877518,
-      "platform_speedup_inclusive": 0.8296912635238752,
+      "platform_speedup": 0.6764467841079222,
+      "platform_speedup_inclusive": 0.7631380169711901,
       "containers": {
-        "vector": 0.9602053227018208,
-        "queue": 0.6393919275530242,
-        "ring": 0.753327097190715,
-        "hashmap": 0.26825985653175344,
-        "stack": 1.1846495354918682
+        "vector": 0.9424738471847144,
+        "queue": 0.6502567134638609,
+        "ring": 0.7326993728263477,
+        "hashmap": 0.27020164185109696,
+        "stack": 1.167347684878493
       }
     },
     {
       "opt": "O2",
       "lto": "1",
-      "platform_speedup": 0.6917517102319196,
-      "platform_speedup_inclusive": 1.0116879478037122,
+      "platform_speedup": 0.6811437436524773,
+      "platform_speedup_inclusive": 0.8275244190153606,
       "containers": {
-        "vector": 0.9599747084718065,
-        "queue": 0.6785375320181938,
-        "ring": 0.7523120529761124,
-        "hashmap": 0.27048883233614407,
-        "stack": 1.1950062663494825
+        "vector": 0.9538014934628596,
+        "queue": 0.6720448534863416,
+        "ring": 0.7317347580246927,
+        "hashmap": 0.2670023858055974,
+        "stack": 1.1707624238825343
       }
     },
     {
       "opt": "O3",
       "lto": "0",
-      "platform_speedup": 0.6960590304938099,
-      "platform_speedup_inclusive": 0.9659563028988032,
+      "platform_speedup": 0.6932352214639822,
+      "platform_speedup_inclusive": 0.8513531439615283,
       "containers": {
-        "vector": 1.0472695573395019,
-        "queue": 0.6397643371196396,
-        "ring": 0.7581858140910706,
-        "hashmap": 0.26352303744347017,
-        "stack": 1.2205557267276144
+        "vector": 1.0495724925493013,
+        "queue": 0.6410665176490977,
+        "ring": 0.7364959465228276,
+        "hashmap": 0.2648426594166271,
+        "stack": 1.2199141364022728
       }
     },
     {
       "opt": "Os",
       "lto": "0",
-      "platform_speedup": 0.77493302029363,
-      "platform_speedup_inclusive": 0.7672939238881087,
+      "platform_speedup": 0.7459803375123959,
+      "platform_speedup_inclusive": 0.7089972456714851,
       "containers": {
-        "vector": 1.0957083638230902,
-        "queue": 0.6890307388921483,
-        "ring": 1.0032319994977223,
-        "hashmap": 0.30121305991659836,
-        "stack": 1.2249322986747577
+        "vector": 1.0965413602509295,
+        "queue": 0.6835373085541695,
+        "ring": 0.9914267815337464,
+        "hashmap": 0.2517702242463262,
+        "stack": 1.234765959275565
       }
     }
   ],
-  "rows": 26360
+  "rows": 25880
 }

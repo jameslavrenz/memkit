@@ -1,10 +1,10 @@
 # Optimization opportunities
 
-The ranking below is from the Mac mini M4 `-O2` baseline in `RESULTS.md`, measured before the correctness fixes. A gain marked as an estimate was not measured as a patch. Nothing here is an invitation to drop bounds checks, allocation freedom, non-power-of-two capacities, or the shared C core.
+The ranking below is from the Mac mini M4 `-O2` baseline in `RESULTS.md`, measured after the correctness fixes. A gain marked as an estimate was not measured as a patch. Nothing here is an invitation to drop bounds checks, allocation freedom, non-power-of-two capacities, or the shared C core.
 
-Items 1–3 below, and the `writable_contiguous` length fix, are now in the headers. `RESULTS.md` still records the pre-fix run. The speed items (ring index wrap, typed `HashMap` probe) are not implemented.
+Items 1–3 below, and the `writable_contiguous` length fix, are in the headers and pass the host correctness checks. The speed items (ring index wrap, typed `HashMap` probe) are not implemented.
 
-Headline speedup is ETL time divided by MemKit time. The platform figure is **0.681**: across the five containers, with each operation weighted equally, ETL is faster on this host. Stack is the MemKit win (**1.185**). Vector is tied as a container (**0.960**). Queue (**0.639**), ring (**0.753**), and hashmap (**0.268**) are ETL wins. LTO and `-O3` leave that order in place. `-Os` moves ring to about 1.0 and leaves hashmap near 0.30.
+Headline speedup is ETL time divided by MemKit time. The platform figure is **0.676**: across the five containers, with each operation weighted equally, ETL is faster on this host. Stack is the MemKit win (**1.167**). Vector is **0.942**. Queue (**0.650**), ring (**0.733**), and hashmap (**0.270**) are ETL wins. LTO and `-O3` leave that order in place. `-Os` moves ring to about 1.0 and leaves hashmap near 0.25.
 
 ## Top 5
 
@@ -14,7 +14,7 @@ Headline speedup is ETL time divided by MemKit time. The platform figure is **0.
 4. Replace the runtime `% capacity_` in the ring index with a wrap, including a power-of-two mask when the capacity allows it.
 5. Give the C++ `HashMap` a typed hot path so hash, equality, and copy are not indirect calls, and stop copying the key and value before `put`.
 
-Items 1–3 were correctness defects and are fixed. Items 4 and 5 are the largest measured speed gaps on the pre-fix baseline and are still open. Re-measure after either one lands.
+Items 1–3 were correctness defects and are fixed. Items 4 and 5 are the largest measured speed gaps on the current baseline and are still open. Re-measure after either one lands.
 
 ## 1. Open-address probe returns occupied after a full scan
 

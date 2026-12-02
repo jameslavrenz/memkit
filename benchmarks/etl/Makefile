@@ -48,6 +48,8 @@ CXXFLAGS := -std=c++26 $(OPTFLAG) $(LTOFLAG) -fno-exceptions -fno-rtti \
 SRCS := bench_main.cpp bench_runtime.cpp bench_vector.cpp bench_queue.cpp \
 	bench_ring.cpp bench_hashmap.cpp bench_stack.cpp
 OBJS := $(addprefix $(BUILD)/,$(SRCS:.cpp=.o))
+MEMKIT_HDRS := $(shell find $(ROOT)/include/memkit -name '*.hpp' -o -name '*.h')
+BENCH_HDRS := $(wildcard $(HERE)/*.hpp $(HERE)/*.h)
 
 .PHONY: quick host run bench asan size asm clean
 
@@ -76,7 +78,7 @@ bench: $(BUILD)/bench
 $(BUILD)/bench: $(OBJS)
 	$(CXX) $(CXXFLAGS) -o $@ $(OBJS)
 
-$(BUILD)/%.o: $(HERE)/%.cpp | $(BUILD)
+$(BUILD)/%.o: $(HERE)/%.cpp $(MEMKIT_HDRS) $(BENCH_HDRS) | $(BUILD)
 	$(CXX) $(CXXFLAGS) -c -o $@ $<
 
 $(BUILD):
@@ -98,7 +100,7 @@ asan: $(ASAN_DIR)/bench
 $(ASAN_DIR)/bench: $(ASAN_OBJS)
 	$(CXX) $(ASAN_CXX) -o $@ $(ASAN_OBJS)
 
-$(ASAN_DIR)/%.o: $(HERE)/%.cpp | $(ASAN_DIR)
+$(ASAN_DIR)/%.o: $(HERE)/%.cpp $(MEMKIT_HDRS) $(BENCH_HDRS) | $(ASAN_DIR)
 	$(CXX) $(ASAN_CXX) -c -o $@ $<
 
 $(ASAN_DIR):

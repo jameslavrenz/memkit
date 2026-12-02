@@ -4,21 +4,21 @@ Speedup is ETL median nanoseconds divided by MemKit median nanoseconds. A value 
 
 ## Executive summary
 
-On the headline filter (primary workloads, runtime MemKit capacity, embedded ETL storage, correctness pass, -O2, LTO off, above the timer floor) the platform speedup is **0.681**.
-The same geomean with timer-floor rows included is **0.830**.
+On the headline filter (primary workloads, runtime MemKit capacity, embedded ETL storage, correctness pass, -O2, LTO off, above the timer floor) the platform speedup is **0.676**.
+The same geomean with timer-floor rows included is **0.763**.
 
 Each container speedup is the geometric mean of its operation speedups. Each operation speedup is the geometric mean of its workloads. Containers have equal weight, and operations inside a container have equal weight.
 
 | Container | Speedup | MemKit faster ops | ETL faster ops | Tied ops |
 | --- | --- | --- | --- | --- |
-| vector | 0.960 | 3 | 2 | 1 |
-| queue | 0.639 | 0 | 6 | 0 |
-| ring | 0.753 | 1 | 6 | 1 |
-| hashmap | 0.268 | 1 | 6 | 0 |
-| stack | 1.185 | 5 | 0 | 0 |
+| vector | 0.942 | 3 | 2 | 1 |
+| queue | 0.650 | 0 | 6 | 0 |
+| ring | 0.733 | 1 | 6 | 1 |
+| hashmap | 0.270 | 1 | 6 | 0 |
+| stack | 1.167 | 4 | 0 | 1 |
 
-Operation-level record: MemKit 10, ETL 20, tied 2. An operation is tied when its geomean speedup is between 0.97 and 1.031.
-Workload-level record, using the median 3% rule or overlapping inner quartiles: MemKit 513, ETL 1293, tied 358, below the timer floor 872.
+Operation-level record: MemKit 9, ETL 20, tied 3. An operation is tied when its geomean speedup is between 0.97 and 1.031.
+Workload-level record, using the median 3% rule or overlapping inner quartiles: MemKit 505, ETL 1342, tied 346, below the timer floor 965.
 
 ## Per operation
 
@@ -26,58 +26,58 @@ Workload-level record, using the median 3% rule or overlapping inner quartiles: 
 
 | Operation | Speedup | Workloads | Call |
 | --- | --- | --- | --- |
-| push_back | 0.878 | 84 | etl |
-| emplace_back | 0.360 | 84 | etl |
-| pop_back | 1.625 | 84 | memkit |
-| iterate | 0.984 | 84 | tie |
-| fill_then_drain | 1.341 | 84 | memkit |
-| index | 1.155 | 80 | memkit |
+| push_back | 0.870 | 84 | etl |
+| emplace_back | 0.340 | 84 | etl |
+| pop_back | 1.602 | 84 | memkit |
+| iterate | 0.983 | 84 | tie |
+| fill_then_drain | 1.305 | 84 | memkit |
+| index | 1.154 | 80 | memkit |
 
 ### queue
 
 | Operation | Speedup | Workloads | Call |
 | --- | --- | --- | --- |
-| enqueue | 0.358 | 84 | etl |
-| push_pop_pair | 0.648 | 84 | etl |
-| fill_then_drain | 0.549 | 84 | etl |
-| dequeue | 0.586 | 81 | etl |
-| front | 0.958 | 24 | etl |
+| enqueue | 0.365 | 84 | etl |
+| dequeue | 0.617 | 82 | etl |
+| push_pop_pair | 0.650 | 84 | etl |
+| fill_then_drain | 0.564 | 84 | etl |
+| front | 0.956 | 24 | etl |
 | back | 0.957 | 24 | etl |
 
 ### ring
 
 | Operation | Speedup | Workloads | Call |
 | --- | --- | --- | --- |
-| push | 0.217 | 78 | etl |
-| sequential | 0.982 | 84 | tie |
-| push_pop_pair | 0.556 | 72 | etl |
-| fill_then_drain | 0.453 | 72 | etl |
-| bulk_push | 3.551 | 65 | memkit |
-| pop | 0.621 | 58 | etl |
-| front | 0.947 | 24 | etl |
-| back | 0.923 | 24 | etl |
+| push | 0.218 | 78 | etl |
+| push_pop_pair | 0.535 | 84 | etl |
+| fill_then_drain | 0.450 | 84 | etl |
+| bulk_push | 3.661 | 65 | memkit |
+| sequential | 0.980 | 82 | tie |
+| pop | 0.496 | 69 | etl |
+| front | 0.957 | 24 | etl |
+| back | 0.929 | 24 | etl |
 
 ### hashmap
 
 | Operation | Speedup | Workloads | Call |
 | --- | --- | --- | --- |
 | insert | 0.327 | 84 | etl |
-| lookup_hit | 0.136 | 49 | etl |
-| lookup_copy | 0.265 | 66 | etl |
-| update | 0.082 | 43 | etl |
-| erase | 0.268 | 84 | etl |
-| iterate | 1.262 | 36 | memkit |
-| mixed | 0.307 | 84 | etl |
+| lookup_hit | 0.131 | 49 | etl |
+| lookup_copy | 0.264 | 66 | etl |
+| update | 0.081 | 42 | etl |
+| erase | 0.278 | 84 | etl |
+| iterate | 1.325 | 32 | memkit |
+| mixed | 0.312 | 84 | etl |
 
 ### stack
 
 | Operation | Speedup | Workloads | Call |
 | --- | --- | --- | --- |
-| push | 1.154 | 84 | memkit |
-| pop | 1.164 | 84 | memkit |
-| push_pop_pair | 1.319 | 84 | memkit |
-| fill_then_drain | 1.266 | 84 | memkit |
-| top | 1.040 | 24 | memkit |
+| push | 1.147 | 84 | memkit |
+| pop | 1.208 | 84 | memkit |
+| push_pop_pair | 1.311 | 84 | memkit |
+| fill_then_drain | 1.200 | 84 | memkit |
+| top | 0.994 | 24 | tie |
 
 ## Largest measured differences
 
@@ -87,31 +87,31 @@ These are individual headline workloads, not the equal-weight geomean. They show
 
 | Container | Operation | Element | N | MemKit ns | ETL ns | Speedup |
 | --- | --- | --- | --- | --- | --- | --- |
-| ring | bulk_push | uint32_t | 512 | 0.05 | 0.74 | 14.403 |
-| ring | bulk_push | uint32_t | 256 | 0.05 | 0.72 | 13.322 |
-| ring | bulk_push | uint32_t | 128 | 0.06 | 0.68 | 11.992 |
-| ring | bulk_push | uint32_t | 1024 | 0.07 | 0.75 | 11.094 |
-| ring | bulk_push | uint32_t | 100 | 0.06 | 0.64 | 10.765 |
-| ring | bulk_push | uint8_t | 32 | 0.16 | 1.73 | 10.619 |
-| ring | bulk_push | uint8_t | 31 | 0.17 | 1.77 | 10.175 |
-| vector | pop_back | uint8_t | 63 | 0.28 | 2.45 | 8.663 |
-| vector | pop_back | uint8_t | 64 | 0.28 | 2.40 | 8.499 |
-| vector | pop_back | uint8_t | 256 | 0.33 | 2.67 | 8.198 |
+| ring | bulk_push | uint32_t | 512 | 0.04 | 0.72 | 16.229 |
+| ring | bulk_push | uint32_t | 1024 | 0.04 | 0.67 | 15.041 |
+| queue | dequeue | uint8_t | 8 | 0.10 | 1.39 | 13.861 |
+| ring | bulk_push | uint32_t | 256 | 0.05 | 0.65 | 13.736 |
+| ring | bulk_push | uint32_t | 128 | 0.05 | 0.61 | 11.910 |
+| ring | bulk_push | uint32_t | 100 | 0.06 | 0.65 | 11.192 |
+| ring | bulk_push | uint8_t | 32 | 0.15 | 1.59 | 10.781 |
+| ring | bulk_push | uint8_t | 31 | 0.16 | 1.59 | 10.231 |
+| vector | pop_back | uint8_t | 100 | 0.29 | 2.52 | 8.818 |
+| vector | pop_back | uint8_t | 64 | 0.32 | 2.64 | 8.349 |
 
 ### Largest MemKit disadvantages
 
 | Container | Operation | Element | N | MemKit ns | ETL ns | Speedup |
 | --- | --- | --- | --- | --- | --- | --- |
-| hashmap | lookup_copy | uint64_t | 1024 | 58.02 | 2.93 | 0.051 |
-| hashmap | lookup_copy | uint64_t | 512 | 58.01 | 2.96 | 0.051 |
-| hashmap | update | Pod16 | 63 | 24.04 | 1.29 | 0.054 |
-| hashmap | lookup_copy | uint32_t | 256 | 33.68 | 1.84 | 0.055 |
-| hashmap | lookup_copy | uint8_t | 63 | 21.23 | 1.19 | 0.056 |
-| hashmap | update | uint64_t | 16 | 7.67 | 0.43 | 0.056 |
-| ring | push | uint64_t | 32 | 7.18 | 0.41 | 0.057 |
-| hashmap | update | uint32_t | 64 | 15.59 | 0.89 | 0.057 |
-| ring | push | uint64_t | 31 | 7.03 | 0.41 | 0.058 |
-| ring | push | uint32_t | 31 | 7.73 | 0.45 | 0.059 |
+| hashmap | lookup_copy | uint64_t | 512 | 59.43 | 2.96 | 0.050 |
+| hashmap | lookup_copy | uint64_t | 1024 | 60.13 | 3.05 | 0.051 |
+| hashmap | update | uint8_t | 64 | 15.61 | 0.84 | 0.054 |
+| hashmap | lookup_copy | uint32_t | 256 | 32.81 | 1.81 | 0.055 |
+| hashmap | update | uint32_t | 64 | 15.58 | 0.87 | 0.056 |
+| hashmap | lookup_copy | uint8_t | 63 | 20.71 | 1.17 | 0.056 |
+| ring | push | uint32_t | 31 | 7.09 | 0.41 | 0.057 |
+| hashmap | update | uint64_t | 16 | 8.11 | 0.46 | 0.057 |
+| ring | push | uint64_t | 31 | 6.81 | 0.40 | 0.059 |
+| hashmap | update | uint64_t | 64 | 15.50 | 0.91 | 0.059 |
 
 ## Memory
 
@@ -167,22 +167,22 @@ MemKit RAM is the container object plus its caller-provided element storage. Tho
 | ring | NonTrivial | 64 | 592 | 552 | 80 | 512 | 520 |
 | ring | NonTrivial | 256 | 2128 | 2088 | 80 | 2048 | 2056 |
 | ring | NonTrivial | 1024 | 8272 | 8232 | 80 | 8192 | 8200 |
-| hashmap | uint32_t | 16 | 520 | 592 | 328 | 192 | 0 |
-| hashmap | uint32_t | 64 | 1096 | 2128 | 328 | 768 | 0 |
-| hashmap | uint32_t | 256 | 3400 | 8272 | 328 | 3072 | 0 |
-| hashmap | uint32_t | 1024 | 12616 | 32848 | 328 | 12288 | 0 |
-| hashmap | Pod32 | 16 | 968 | 1104 | 328 | 640 | 0 |
-| hashmap | Pod32 | 64 | 2888 | 4176 | 328 | 2560 | 0 |
-| hashmap | Pod32 | 256 | 10568 | 16464 | 328 | 10240 | 0 |
-| hashmap | Pod32 | 1024 | 41288 | 65616 | 328 | 40960 | 0 |
-| hashmap | Pod64 | 16 | 1480 | 1616 | 328 | 1152 | 0 |
-| hashmap | Pod64 | 64 | 4936 | 6224 | 328 | 4608 | 0 |
-| hashmap | Pod64 | 256 | 18760 | 24656 | 328 | 18432 | 0 |
-| hashmap | Pod64 | 1024 | 74056 | 98384 | 328 | 73728 | 0 |
-| hashmap | NonTrivial | 16 | 584 | 720 | 328 | 256 | 0 |
-| hashmap | NonTrivial | 64 | 1352 | 2640 | 328 | 1024 | 0 |
-| hashmap | NonTrivial | 256 | 4424 | 10320 | 328 | 4096 | 0 |
-| hashmap | NonTrivial | 1024 | 16712 | 41040 | 328 | 16384 | 0 |
+| hashmap | uint32_t | 16 | 552 | 592 | 360 | 192 | 0 |
+| hashmap | uint32_t | 64 | 1128 | 2128 | 360 | 768 | 0 |
+| hashmap | uint32_t | 256 | 3432 | 8272 | 360 | 3072 | 0 |
+| hashmap | uint32_t | 1024 | 12648 | 32848 | 360 | 12288 | 0 |
+| hashmap | Pod32 | 16 | 1000 | 1104 | 360 | 640 | 0 |
+| hashmap | Pod32 | 64 | 2920 | 4176 | 360 | 2560 | 0 |
+| hashmap | Pod32 | 256 | 10600 | 16464 | 360 | 10240 | 0 |
+| hashmap | Pod32 | 1024 | 41320 | 65616 | 360 | 40960 | 0 |
+| hashmap | Pod64 | 16 | 1512 | 1616 | 360 | 1152 | 0 |
+| hashmap | Pod64 | 64 | 4968 | 6224 | 360 | 4608 | 0 |
+| hashmap | Pod64 | 256 | 18792 | 24656 | 360 | 18432 | 0 |
+| hashmap | Pod64 | 1024 | 74088 | 98384 | 360 | 73728 | 0 |
+| hashmap | NonTrivial | 16 | 616 | 720 | 360 | 256 | 0 |
+| hashmap | NonTrivial | 64 | 1384 | 2640 | 360 | 1024 | 0 |
+| hashmap | NonTrivial | 256 | 4456 | 10320 | 360 | 4096 | 0 |
+| hashmap | NonTrivial | 1024 | 16744 | 41040 | 360 | 16384 | 0 |
 | stack | uint32_t | 16 | 136 | 96 | 72 | 64 | 64 |
 | stack | uint32_t | 64 | 328 | 288 | 72 | 256 | 256 |
 | stack | uint32_t | 256 | 1096 | 1056 | 72 | 1024 | 1024 |
@@ -209,31 +209,18 @@ Separate `-Os` programs, one library and one container each, for `uint32_t` capa
 | vector | 540 | 536 | 532 | 528 |
 | queue | 748 | 540 | 740 | 532 |
 | ring | 748 | 560 | 740 | 552 |
-| hashmap | 3808 | 1492 | 3800 | 1484 |
+| hashmap | 3976 | 1492 | 3968 | 1484 |
 | stack | 572 | 472 | 564 | 464 |
 
 ## Correctness
 
-O2, LTO off, all scenarios: fail 278, not_comparable 228, pass 5208, unsupported 876.
+O2, LTO off, all scenarios: not_comparable 228, pass 5366, unsupported 876.
 
 A failed correctness check removes that workload from every speedup. The groups below are every O2 failure, collapsed by container, operation, and scenario. The full rows remain in `results.csv`.
 
-| Container | Operation | Scenario | Rows | Note |
-| --- | --- | --- | --- | --- |
-| hashmap | get_lifetime | primary | 1 | get extra constructions=1 (0 would be a real assign). update constructions during put=2 (1 would be the temporary only). copy_assign is placement-new copy_construct and skips the old destructor. |
-| hashmap | lookup_copy | primary | 12 | NonTrivial get() placement-news into a live object. Not timed. See get_lifetime. |
-| hashmap | lookup_miss | collision | 12 | MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed. |
-| hashmap | lookup_miss | constant_cap | 24 | MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed. |
-| hashmap | lookup_miss | primary | 84 | MemKit contains() is wrong once no empty slot remains. open_probe returns occupied after a full scan; so a missing key looks present at 100 percent load and after deletes. ETL find() is correct. lookup_miss is not timed. |
-| hashmap | update | primary | 12 | NonTrivial update placement-news over the live mapped value. Not timed. See update_lifetime. |
-| hashmap | update_lifetime | primary | 1 | get extra constructions=1 (0 would be a real assign). update constructions during put=2 (1 would be the temporary only). copy_assign is placement-new copy_construct and skips the old destructor. |
-| ring | bulk_wrapped | constant_cap | 24 | writable_contiguous length is wrong. After fill+pop half got 18446744073709551612 expected 4 (head<tail underflows). After partial fill got 6 expected 4 (head>=tail reports total free; not the contiguous run). |
-| ring | bulk_wrapped | primary | 72 | writable_contiguous length is wrong. After fill+pop half got 18446744073709551612 expected 4 (head<tail underflows). After partial fill got 6 expected 4 (head>=tail reports total free; not the contiguous run). |
-| ring | fill_then_drain | primary | 12 | Ring::pop_front copies into T* and does not destroy the source (public API leaves move_out false; Queue passes true). Abandoned objects after popping 8: 8. Pop and fill/drain are not timed. |
-| ring | pop | primary | 12 | Ring::pop_front copies into T* and does not destroy the source (public API leaves move_out false; Queue passes true). Abandoned objects after popping 8: 8. Pop and fill/drain are not timed. |
-| ring | push_pop_pair | primary | 12 | Ring::pop_front copies into T* and does not destroy the source (public API leaves move_out false; Queue passes true). Abandoned objects after popping 8: 8. Pop and fill/drain are not timed. |
+No correctness failures in the O2 run.
 
-The separate -O1 ASan/UBSan check printed no AddressSanitizer or UBSan diagnostic. It still exits 1 because the known MemKit defects are fail rows. The lifetime probe is not executed under the sanitizer; the construction counts come from the unsanitized run.
+The separate -O1 ASan/UBSan check printed no AddressSanitizer or UBSan diagnostic. The process exit code is 0. The lifetime probe runs in this build.
 
 ## Other scenarios
 
@@ -241,12 +228,12 @@ These geometric means are over workloads inside one scenario. They are not part 
 
 | Scenario | Workloads | Geomean speedup |
 | --- | --- | --- |
-| collision | 61 | 0.200 |
-| constant_cap | 665 | 0.648 |
-| external | 60 | 1.452 |
-| failure | 768 | 1.851 |
-| load | 118 | 0.250 |
-| occupancy | 216 | 0.830 |
+| collision | 72 | 0.213 |
+| constant_cap | 664 | 0.645 |
+| external | 60 | 1.412 |
+| failure | 768 | 1.817 |
+| load | 110 | 0.265 |
+| occupancy | 216 | 0.823 |
 
 ## Other optimization levels
 
@@ -254,10 +241,10 @@ Same headline filter, with the optimization level and LTO flag changed. The prim
 
 | Opt | LTO | Platform | Inclusive | vector | queue | ring | hashmap | stack |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| O2 | 0 | 0.681 | 0.830 | 0.960 | 0.639 | 0.753 | 0.268 | 1.185 |
-| O2 | 1 | 0.692 | 1.012 | 0.960 | 0.679 | 0.752 | 0.270 | 1.195 |
-| O3 | 0 | 0.696 | 0.966 | 1.047 | 0.640 | 0.758 | 0.264 | 1.221 |
-| Os | 0 | 0.775 | 0.767 | 1.096 | 0.689 | 1.003 | 0.301 | 1.225 |
+| O2 | 0 | 0.676 | 0.763 | 0.942 | 0.650 | 0.733 | 0.270 | 1.167 |
+| O2 | 1 | 0.681 | 0.828 | 0.954 | 0.672 | 0.732 | 0.267 | 1.171 |
+| O3 | 0 | 0.693 | 0.851 | 1.050 | 0.641 | 0.736 | 0.265 | 1.220 |
+| Os | 0 | 0.746 | 0.709 | 1.097 | 0.684 | 0.991 | 0.252 | 1.235 |
 
 ## How to read the timer
 

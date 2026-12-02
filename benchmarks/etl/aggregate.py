@@ -558,11 +558,13 @@ def asan_sentence() -> str:
         return ""
     text = path.read_text(errors="replace")
     diagnostics = text.count("ERROR:") + text.count("runtime error")
+    exit_path = OUT / "asan.exit"
+    exit_code = exit_path.read_text().strip() if exit_path.exists() else "unknown"
     if diagnostics == 0:
         return (
             "The separate -O1 ASan/UBSan check printed no AddressSanitizer or UBSan diagnostic. "
-            "It still exits 1 because the known MemKit defects are fail rows. "
-            "The lifetime probe is not executed under the sanitizer; the construction counts come from the unsanitized run."
+            f"The process exit code is {exit_code}. "
+            "The lifetime probe runs in this build."
         )
     return (
         f"The separate -O1 ASan/UBSan check printed {diagnostics} sanitizer diagnostic lines. "
